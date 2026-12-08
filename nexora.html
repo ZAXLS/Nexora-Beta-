@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEXORA</title>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#050505;--gl:rgba(255,255,255,.055);--bd:rgba(255,255,255,.1);--t2:#a1a1aa;--ac:#a78bfa;--ok:#4ade80;--wn:#fbbf24;--er:#f87171;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:radial-gradient(70% 40% at 85% -5%,rgba(167,139,250,.13),transparent 70%) fixed,var(--bg);color:#fff;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+button{font:inherit;color:inherit}
+h1{font-size:26px;letter-spacing:-.02em;font-weight:650}h2{font-size:18px}h3{font-size:16px}
+.mt{color:var(--t2);font-size:13px}
+.glass{background:#151517;border:1px solid var(--bd);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--gl);-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%)}}
+.app{display:flex;min-height:100vh}
+.side{display:none}
+.main{flex:1;min-width:0;max-width:980px;margin:0 auto;width:100%;padding:20px 16px 120px}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(92vw,420px);display:flex;justify-content:space-between;padding:6px;border-radius:26px;z-index:20}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:8px 0;border:0;border-radius:20px;background:none;color:var(--t2);cursor:pointer}
+.nav .on,.side .on{color:#fff;background:rgba(255,255,255,.1)}
+.on svg{color:var(--ac)}
+@media(min-width:860px){.side{display:flex;flex-direction:column;gap:6px;position:sticky;top:12px;height:calc(100vh - 24px);width:210px;margin:12px;padding:14px 10px;border-radius:24px;flex-shrink:0}.side.c{width:68px}.nav{display:none}.main{padding-bottom:40px}.g4{grid-template-columns:repeat(4,1fr)!important}.cols{grid-template-columns:1.5fr 1fr!important}}
+.side .it{display:flex;align-items:center;gap:12px;padding:12px;border:0;border-radius:14px;background:none;color:var(--t2);cursor:pointer;text-align:left}
+.side.c span{display:none}.side .lg{font-weight:700;letter-spacing:.12em;padding:8px 12px 14px}.side.c .lg{font-size:0}.side .sp{flex:1}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.acts{display:flex;gap:8px}.end{justify-content:flex-end;margin-top:16px}
+.btn{border:1px solid var(--bd);background:var(--gl);border-radius:14px;padding:11px 16px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;transition:transform .15s,background .15s}
+.btn:hover{background:rgba(255,255,255,.1)}.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--ac);color:#0b0614;border-color:transparent;font-weight:600}.btn.dng{color:var(--er)}
+.btn.ic{padding:0;width:44px;height:44px}.btn.sm{padding:8px 12px;font-size:14px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}button:disabled:active{transform:none}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
+.cols{display:grid;grid-template-columns:1fr;gap:12px}.col{min-width:0}.col>*+*,.stack>*+*{margin-top:12px}
+.tile{text-align:left;padding:14px;display:flex;flex-direction:column;gap:4px;cursor:pointer;min-width:0}
+.tile b{font-size:21px;font-weight:600;letter-spacing:-.02em;overflow-wrap:anywhere}.tile small,.tl{color:var(--t2);font-size:12px}.tl{display:flex;gap:6px;align-items:center}
+.card{padding:16px}.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{border:1px solid transparent;border-radius:14px;padding:8px 0;text-align:center;background:none;color:var(--t2);cursor:pointer}
+.day.on{background:rgba(167,139,250,.16);border-color:rgba(167,139,250,.5);color:#fff}
+.day small{font-size:11px}.day i{display:block;width:5px;height:5px;border-radius:50%;margin:3px auto 0;background:var(--ac)}.day div{font-weight:600}
+.sub{margin:14px 0 2px;font-size:13px;color:var(--t2);font-weight:500}
+.row{display:flex;gap:12px;align-items:center;padding:12px 2px;border-top:1px solid var(--bd)}
+.chk{position:relative;flex:none;width:28px;height:28px;border-radius:9px;border:1.5px solid var(--t2);background:none;display:grid;place-items:center;cursor:pointer}
+.chk.on{background:var(--ok);border-color:var(--ok);color:#000}.chk::after{content:"";position:absolute;inset:-9px}
+.tt{flex:1;min-width:0;text-align:left;background:none;border:0;display:flex;flex-direction:column;gap:2px;cursor:pointer;overflow-wrap:anywhere}
+.mt em{font-style:normal}.late{color:var(--er)}.dn{text-decoration:line-through;color:var(--t2)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}.dot.high{background:var(--er)}.dot.medium{background:var(--wn)}.dot.low{background:var(--ok)}
+.pill{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--bd);color:var(--t2);margin-right:8px}
+.bars{display:flex;gap:8px;align-items:flex-end;height:92px;margin-bottom:6px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+.bars b{width:100%;border-radius:8px 8px 4px 4px;background:var(--ac)}.bars b.z{background:rgba(255,255,255,.1)}.bars small{color:var(--t2);font-size:11px}
+.empty{text-align:center;color:var(--t2);padding:20px 8px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.in{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--bd);border-radius:12px;padding:12px;color:#fff;font:inherit;font-size:16px;margin-top:6px}
+select.in option{background:#101010}textarea.in{min-height:120px;resize:vertical}
+.fl{display:block;margin-top:12px;color:var(--t2);font-size:13px}.er{color:var(--er);font-size:13px;margin-top:8px}
+.bn{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:14px;border:1px solid rgba(248,113,113,.4);color:var(--er);margin-bottom:12px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+.sheet{width:100%;max-width:480px;max-height:88vh;max-height:88dvh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));animation:up .25s ease;background:rgba(14,14,16,.9)}
+@media(min-width:860px){.ov{align-items:center}.sheet{border-radius:24px}}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.pg{animation:up .3s ease}
+.sk{height:90px;border-radius:20px;margin-bottom:12px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.09),rgba(255,255,255,.04));background-size:200% 100%;animation:sh 1.4s infinite}
+@keyframes sh{to{background-position:-200% 0}}@keyframes fade{from{opacity:0}}@keyframes up{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.seg{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px}.seg .btn{flex:none}
+.opt{display:block;width:100%;text-align:left;margin-bottom:8px;padding:13px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--gl);cursor:pointer}
+.opt.on{border-color:var(--ac);background:rgba(167,139,250,.16)}.opt.ok{border-color:var(--ok);background:rgba(74,222,128,.14)}.opt.bad{border-color:var(--er);background:rgba(248,113,113,.14)}.opt:disabled{opacity:1;cursor:default}
+.big{font-size:32px;font-weight:600;font-variant-numeric:tabular-nums;display:block}
+.md h4{margin:8px 0 2px}.md p{margin:2px 0}.ck{display:flex;gap:8px;align-items:center;padding:2px 0}.chk.sm{width:20px;height:20px;border-radius:6px}
+input[type=radio]{accent-color:#a78bfa;width:20px;height:20px;flex:none}
+.pb{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}.pb i{display:block;height:100%;background:var(--ac);border-radius:99px}.pb i.w{background:var(--wn)}.pb i.d{background:var(--er)}
+.bt{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.inc{color:var(--ok)}.exp{color:var(--er)}.row b{white-space:nowrap}
+.gbars{display:flex;gap:6px;align-items:flex-end;height:110px;margin-bottom:8px}.gbars>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.pair{display:flex;gap:3px;align-items:flex-end}.pair b{width:10px;border-radius:5px 5px 2px 2px}.pair .i{background:var(--ok)}.pair .e{background:var(--er)}.gbars small{color:var(--t2);font-size:11px}
+.sc{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl th,.tbl td{text-align:right;padding:6px 4px;border-top:1px solid var(--bd);white-space:nowrap}.tbl th:first-child,.tbl td:first-child{text-align:left}.tbl th{color:var(--t2);font-weight:500}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.f2 .in{margin-top:0}
+.acts{flex-wrap:wrap}.sh{flex-wrap:wrap;gap:8px}.acts>.in{flex:1 1 140px;width:auto;min-width:0}
+.kb{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:860px){.kb{grid-template-columns:repeat(3,1fr)}}
+.kt{padding:12px;border:1px solid var(--bd);border-radius:14px;background:var(--gl);margin-top:8px}.kt[draggable=true]{cursor:grab}
+mark{background:rgba(167,139,250,.35);color:#fff;border-radius:4px;padding:0 2px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+</style></head>
+<body><div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+/* ===== core/helpers ===== */
+const{useState,useEffect,useMemo,useCallback,useRef}=React;
+const h=(t,p,...c)=>React.createElement(t,p&&p.class!==undefined?{...p,className:p.class,class:undefined}:p,...c);
+const html=htm.bind(h);
+const z=n=>String(n).padStart(2,'0'),fmt=d=>d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+const idr=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n||0);
+const sum=a=>a.reduce((s,x)=>s+(Number(x)||0),0);
+
+/* ===== core/db: IndexedDB repository (one object store per module entity) ===== */
+const STORES=['tasks','notes','subjects','sessions','transactions','projects','meta','questions','attempts','categories','budgets','goals','ptasks','pdocs','pact'];
+const DB={db:null,
+open(){return new Promise((res,rej)=>{const r=indexedDB.open('nexora',4);r.onupgradeneeded=()=>STORES.forEach(s=>r.result.objectStoreNames.contains(s)||r.result.createObjectStore(s,{keyPath:'id'}));r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
+tx(s,m,f){return new Promise((res,rej)=>{const t=DB.db.transaction(s,m),q=f(t.objectStore(s));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})},
+replaceAll(data){return new Promise((res,rej)=>{let t;try{t=DB.db.transaction(STORES,'readwrite');t.oncomplete=()=>res();t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('The restore was cancelled'));for(const s of STORES){const o=t.objectStore(s);o.clear();for(const r of data[s])o.put(r)}}catch(e){try{t&&t.abort()}catch(x){}rej(e)}})},
+all:s=>DB.tx(s,'readonly',o=>o.getAll()),put:(s,v)=>DB.tx(s,'readwrite',o=>o.put(v)),del:(s,id)=>DB.tx(s,'readwrite',o=>o.delete(id))};
+
+/* ===== core/store: state + persistence ===== */
+const RO='NEXORA is read-only: browser storage couldn’t be started, so nothing you enter would be saved.';
+function useData(){
+const[d,setD]=useState(null),[err,setErr]=useState(null),[db,setDb]=useState(false);
+const init=useCallback(async()=>{const o={};
+try{if(!window.indexedDB)throw new Error('IndexedDB is unavailable');DB.db=await DB.open();DB.db.onversionchange=()=>{DB.db.close();DB.db=null;setDb(false);setErr('NEXORA was updated in another tab. Reload this page to keep saving.')};for(const s of STORES)o[s]=await DB.all(s);setDb(true);setErr(null)}
+catch(e){DB.db=null;setDb(false);setErr(RO+' Private browsing or blocked site data can cause this.');STORES.forEach(s=>o[s]=[])}
+setD(o)},[]);
+useEffect(()=>{init()},[init]);
+const save=useCallback(async(s,v)=>{if(!DB.db){setErr(RO);return false}
+v={...v,id:v.id||uid(),createdAt:v.createdAt||Date.now(),updatedAt:Date.now()};
+try{await DB.put(s,v)}catch(e){setErr('Couldn’t save your change, so it wasn’t kept: '+(e&&e.message));return false}
+setD(p=>({...p,[s]:[...p[s].filter(x=>x.id!==v.id),v]}));return true},[]);
+const remove=useCallback(async(s,id)=>{if(!DB.db){setErr(RO);return false}try{await DB.del(s,id)}catch(e){setErr('Couldn’t delete, so nothing was removed: '+(e&&e.message));return false}setD(p=>({...p,[s]:p[s].filter(x=>x.id!==id)}));return true},[]);
+const replaceAll=useCallback(async data=>{if(!DB.db){setErr(RO);return false}try{await DB.replaceAll(data)}catch(e){setErr('The restore failed, so your existing data was left untouched: '+(e&&e.message));return false}setD(Object.fromEntries(STORES.map(s=>[s,data[s]])));return true},[]);
+return{d,err,save,remove,db,retry:init,replaceAll}}
+
+/* ===== ui: icons + primitives ===== */
+const P={home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',book:'M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z',wallet:'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7V6a2 2 0 0 1 2-2h12M16 14h2',folder:'M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',user:'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8',search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',plus:'M12 5v14M5 12h14',check:'M20 6 9 17l-5-5',x:'M18 6 6 18M6 6l12 12',note:'M4 4h16v16H4zM8 9h8M8 13h8M8 17h5',panel:'M3 5h18v14H3zM9 5v14',left:'M15 18l-6-6 6-6',right:'M9 18l6-6-6-6'};
+const Ic=({n,s=20})=>html`<svg width=${s} height=${s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d=${P[n]}/></svg>`;
+const Empty=({icon,text,children})=>html`<div class="empty"><${Ic} n=${icon} s=${28}/><p>${text}</p>${children}</div>`;
+const STK=[];
+function Sheet({title,onClose,children}){
+const ref=useRef(null),cb=useRef(onClose);cb.current=onClose;
+useEffect(()=>{const id={},prev=document.activeElement,el=ref.current;STK.push(id);document.body.style.overflow='hidden';if(el&&!el.contains(document.activeElement)){const t=el.querySelector('input,textarea,select,.btn:not(.ic)')||el.querySelector('button');t&&t.focus()}
+const k=e=>{if(STK[STK.length-1]!==id)return;if(e.key==='Escape'){e.stopPropagation();cb.current()}
+if(e.key==='Tab'&&ref.current){const f=[...ref.current.querySelectorAll('button:not(:disabled),input,select,textarea')];if(!f.length)return;const a=f[0],b=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();b.focus()}else if(!e.shiftKey&&document.activeElement===b){e.preventDefault();a.focus()}}};
+addEventListener('keydown',k);
+return()=>{removeEventListener('keydown',k);STK.splice(STK.indexOf(id),1);if(!STK.length)document.body.style.overflow='';prev&&prev.focus&&prev.focus()}},[]);
+return html`<div class="ov" onClick=${e=>e.target===e.currentTarget&&cb.current()}><div class="glass sheet" ref=${ref} role="dialog" aria-modal="true" aria-label=${title}><div class="hd"><h2>${title}</h2><button class="btn ic" aria-label="Close" onClick=${onClose}><${Ic} n="x"/></button></div>${children}</div></div>`}
+
+/* ===== modules/home: forms ===== */
+function TaskForm({item,defDue,save,remove,close,ask}){
+const[f,setF]=useState({title:item?item.title:'',due:item?item.due||'':defDue||'',priority:item?item.priority:'medium',category:item?item.category||'':''}),[err,setErr]=useState('');
+const set=k=>e=>{setF({...f,[k]:e.target.value});setErr('')},bz=useRef(false);
+const go=async()=>{if(bz.current)return;const title=f.title.trim();if(!title)return setErr('Enter a task title.');if(title.length>120)return setErr('Keep the title under 120 characters.');
+bz.current=true;const k=await save('tasks',{...item,title,due:f.due,priority:f.priority,category:f.category.trim().slice(0,30),done:item?!!item.done:false});bz.current=false;if(k)close();else setErr('Couldn’t save, so nothing was changed.')};
+return html`<div>
+<label class="fl">Title<input class="in" autoFocus maxLength="130" value=${f.title} onInput=${set('title')} onKeyDown=${e=>e.key==='Enter'&&go()}/></label>
+<label class="fl">Due date<input class="in" type="date" value=${f.due} onInput=${set('due')}/></label>
+<label class="fl">Priority<select class="in" value=${f.priority} onChange=${set('priority')}><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+<label class="fl">Category<input class="in" maxLength="30" value=${f.category} onInput=${set('category')} onKeyDown=${e=>e.key==='Enter'&&go()}/></label>
+${err&&html`<p class="er" role="alert">${err}</p>`}
+<div class="acts end">${item&&html`<button class="btn dng" onClick=${()=>ask('Delete “'+item.title+'”? This can’t be undone.',async()=>{await remove('tasks',item.id);close()})}>Delete</button>`}<button class="btn pri" onClick=${go}>Save task</button></div></div>`}
+
+function NoteForm({item,subjects,sid,save,remove,close,ask}){
+const[f,setF]=useState({title:item?item.title:'',body:item?item.body:'',sid:item?item.subjectId||'':sid||''}),[err,setErr]=useState(''),bz=useRef(false),ta=useRef(null);
+const ch=k=>e=>{setF({...f,[k]:e.target.value});setErr('')};
+const ins=p=>{const t=ta.current,s=t.selectionStart,v=f.body,ls=s?v.lastIndexOf('\n',s-1)+1:0;setF({...f,body:v.slice(0,ls)+p+v.slice(ls)});setErr('');setTimeout(()=>{t.focus();t.setSelectionRange(s+p.length,s+p.length)},0)};
+const go=async()=>{if(bz.current)return;const title=f.title.trim(),body=f.body.trim();if(!title&&!body)return setErr('Write a title or some text first.');if(body.length>20000)return setErr('That note is too long (20,000 characters max).');
+bz.current=true;const k=await save('notes',{...item,title:title.slice(0,120),body,subjectId:f.sid||null});bz.current=false;if(k)close();else setErr('Couldn’t save, so nothing was changed.')};
+return html`<div>
+<label class="fl">Title<input class="in" autoFocus maxLength="120" value=${f.title} onInput=${ch('title')}/></label>
+<label class="fl">Subject<select class="in" value=${f.sid} onChange=${ch('sid')}><option value="">No subject</option>${(subjects||[]).map(s=>html`<option key=${s.id} value=${s.id}>${s.name}</option>`)}</select></label>
+<div class="acts" style=${{marginTop:12}}><button class="btn sm" onClick=${()=>ins('# ')}>Heading</button><button class="btn sm" onClick=${()=>ins('- ')}>Bullet</button><button class="btn sm" onClick=${()=>ins('- [ ] ')}>Checklist</button></div>
+<label class="fl">Note<textarea ref=${ta} class="in" value=${f.body} onInput=${ch('body')}></textarea></label>
+${err&&html`<p class="er" role="alert">${err}</p>`}
+<div class="acts end">${item&&html`<button class="btn dng" onClick=${()=>ask('Delete this note? This can’t be undone.',async()=>{await remove('notes',item.id);close()})}>Delete</button>`}<button class="btn pri" onClick=${go}>Save note</button></div></div>`}
+
+/* ===== modules/home: dashboard ===== */
+const PRI={high:3,medium:2,low:1};
+function TaskRow({t,today,toggle,edit}){const late=!t.done&&t.due&&t.due<today;
+return html`<div class="row"><button class=${'chk'+(t.done?' on':'')} aria-label=${t.done?'Mark as not done':'Mark as done'} onClick=${()=>toggle(t)}>${t.done&&html`<${Ic} n="check" s=${16}/>`}</button>
+<button class="tt" onClick=${()=>edit(t)}><span class=${t.done?'dn':''}>${t.title}</span><span class="mt"><i class=${'dot '+t.priority}></i>${t.priority}${t.category?' · '+t.category:''}${t.due?' · ':''}${t.due&&html`<em class=${late?'late':''}>${late?'Overdue ':''}${t.due}</em>`}</span></button></div>`}
+const Tile=({i,l,v,s,on})=>html`<${on?'button':'div'} class="glass tile" onClick=${on}><span class="tl"><${Ic} n=${i} s=${16}/>${l}</span><b>${v}</b><small>${s}</small><//>`;
+
+function Home({d,save,open,go,ro}){
+const today=fmt(new Date()),[sel,setSel]=useState(today);
+const toggle=t=>save('tasks',{...t,done:!t.done,completedAt:t.done?null:Date.now()});
+const S=useMemo(()=>{const T=d.tasks,pr=(a,b)=>(a.done-b.done)||(PRI[b.priority]-PRI[a.priority])||a.title.localeCompare(b.title);
+const now=new Date(),dow=(now.getDay()+6)%7;
+const week=[...Array(7)].map((_,i)=>{const x=new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow+i),k=fmt(x);return{k,l:x.toLocaleDateString(undefined,{weekday:'short'}),n:x.getDate(),has:T.some(t=>t.due===k&&!t.done),c:T.filter(t=>t.completedAt&&fmt(new Date(t.completedAt))===k).length}});
+const inDay=k=>T.filter(t=>t.due===k||(k===today&&((!t.done&&(!t.due||t.due<today))||(t.done&&t.completedAt&&fmt(new Date(t.completedAt))===today)))).sort(pr);const tod=inDay(today);
+return{week,list:inDay(sel),tod,done:tod.filter(t=>t.done).length,up:T.filter(t=>!t.done&&t.due>today).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,4),recent:T.filter(t=>t.completedAt).sort((a,b)=>b.completedAt-a.completedAt).slice(0,4)}},[d.tasks,sel,today]);
+const inc=sum(d.transactions.filter(x=>x.type==='income').map(x=>x.amount)),exp=sum(d.transactions.filter(x=>x.type==='expense').map(x=>x.amount));
+const act=d.projects.filter(p=>!p.archived&&p.status!=='completed').length,mins=Math.round(sum(d.sessions.map(x=>x.minutes))),max=Math.max(1,...S.week.map(w=>w.c));
+const row=t=>html`<${TaskRow} key=${t.id} t=${t} today=${today} toggle=${toggle} edit=${t=>open({t:'task',item:t})}/>`;
+return html`<div>
+<div class="grid g4">
+<${Tile} i="check" l="Today" v=${S.tod.length?S.done+'/'+S.tod.length:'–'} s=${S.tod.length?Math.round(S.done/S.tod.length*100)+'% complete':'No tasks today'} on=${()=>setSel(today)}/>
+<${Tile} i="wallet" l="Balance" v=${idr(inc-exp)} s=${d.transactions.length?d.transactions.length+' transactions':'No transactions yet'} on=${()=>go('finance')}/>
+<${Tile} i="book" l="Study" v=${d.subjects.length+(d.subjects.length===1?' subject':' subjects')} s=${mins?mins+' min studied':'No study time yet'} on=${()=>go('study')}/>
+<${Tile} i="folder" l="Projects" v=${act+' active'} s=${d.projects.length?d.projects.length+' in total':'No projects yet'} on=${()=>go('projects')}/>
+</div>
+<div class="cols"><div class="glass card"><div class="sh"><h3>Planner</h3><button class="btn pri sm" disabled=${ro} onClick=${()=>open({t:'task',due:sel})}><${Ic} n="plus" s=${16}/>Add task</button></div>
+<div class="week">${S.week.map(w=>html`<button key=${w.k} class=${'day'+(w.k===sel?' on':'')} aria-pressed=${w.k===sel} onClick=${()=>setSel(w.k)}><small>${w.l}</small><div>${w.n}</div>${w.has?html`<i></i>`:''}</button>`)}</div>
+<p class="sub">${sel===today?'Today':sel}</p>
+${S.list.length?S.list.map(row):html`<${Empty} icon="check" text="Nothing planned for this day."><button class="btn sm" disabled=${ro} onClick=${()=>open({t:'task',due:sel})}>Add a task</button><//>`}</div>
+<div class="col"><div class="glass card"><div class="sh"><h3>Upcoming deadlines</h3></div>${S.up.length?S.up.map(row):html`<p class="mt">No upcoming deadlines.</p>`}</div>
+<div class="glass card"><div class="sh"><h3>This week</h3><span class="mt">${sum(S.week.map(w=>w.c))} completed</span></div>
+<div class="bars">${S.week.map(w=>html`<div key=${w.k}><b class=${w.c?'':'z'} style=${{height:Math.max(4,w.c/max*64)+'px'}} title=${w.c+' completed'}></b><small>${w.l[0]}</small></div>`)}</div>
+${S.recent.length?S.recent.map(t=>html`<div class="row" key=${t.id}><span class="tt"><span>${t.title}</span><span class="mt">${new Date(t.completedAt).toLocaleString(undefined,{weekday:'short',hour:'2-digit',minute:'2-digit'})}</span></span></div>`):html`<p class="mt">Completed tasks will show up here.</p>`}</div></div></div></div>`}
+
+/* ===== modules: later stages ===== */
+const MODS={study:['book','Study Assistant',2,'Subjects, rich-text notes, quizzes, an exam simulator and study analytics.','subjects'],finance:['wallet','Finance Tracker',3,'Transactions, budgets, savings goals, reports and CSV export.','transactions'],projects:['folder','Project Manager',4,'Projects, tasks, a kanban board, changelog and bug tracking.','projects']};
+function Soon({k,d}){const[i,t,s,x,st]=MODS[k];return html`<div class="glass card"><${Empty} icon=${i} text=${t+' arrives in Stage '+s}><p class="mt">${x}</p><p class="mt">Storage for it is already set up (${d[st].length} saved records).</p><//></div>`}
+
+/* ===== backup & restore ===== */
+const SCH={tasks:{title:'S'},notes:{body:'s'},subjects:{name:'S'},sessions:{subjectId:'S',start:'n'},transactions:{type:['income','expense'],amount:'n+',date:'d',category:'S'},projects:{name:'S',status:['planned','active','on-hold','completed']},meta:{},questions:{subjectId:'S',type:['mcq','tf','written'],prompt:'S'},attempts:{kind:['quiz','exam'],score:'n',total:'n'},categories:{name:'S',kind:['income','expense']},budgets:{category:'S',limit:'n+'},goals:{name:'S',target:'n+'},ptasks:{projectId:'S',title:'S',status:['todo','doing','done']},pdocs:{projectId:'S',kind:['note','change','bug','feature'],title:'S'},pact:{projectId:'S',text:'S',at:'n'}};
+const okT=(t,v)=>Array.isArray(t)?t.includes(v):t==='s'?typeof v==='string':t==='S'?typeof v==='string'&&v.trim()!=='':t==='n'?typeof v==='number'&&isFinite(v):t==='n+'?typeof v==='number'&&isFinite(v)&&v>0:t==='d'?typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v)):false;
+function parseBackup(text){
+const fail=m=>({ok:false,errors:[m]}),E=[];let j;
+try{j=JSON.parse(text)}catch(e){return fail('This file isn’t valid JSON, so it can’t be a NEXORA backup.')}
+if(!j||typeof j!=='object'||Array.isArray(j)||j.app!=='nexora')return fail('This isn’t a NEXORA backup file.');
+if(j.format!==1)return fail('This backup uses format '+String(j.format).slice(0,20)+', which this version can’t read.');
+const st=j.stores;if(!st||typeof st!=='object'||Array.isArray(st))return fail('The backup has no data section.');
+for(const k of Object.keys(st))if(!STORES.includes(k))E.push('Unknown data section “'+k.slice(0,30)+'”.');
+for(const s of STORES){const a=st[s];if(!Array.isArray(a)){E.push('Section “'+s+'” is missing or not a list.');continue}
+const ids=new Set();a.forEach((r,i)=>{const at=s+' #'+(i+1);if(!r||typeof r!=='object'||Array.isArray(r))return E.push(at+': not a record.');if(typeof r.id!=='string'||!r.id||r.id.length>100)return E.push(at+': missing id.');if(ids.has(r.id))return E.push(at+': duplicate id.');ids.add(r.id);
+for(const[f,t]of Object.entries(SCH[s]))if(!okT(t,r[f]))E.push(at+': invalid “'+f+'”.')})}
+if(E.length)return{ok:false,errors:E.slice(0,6).concat(E.length>6?['…and '+(E.length-6)+' more problems.']:[])};
+return{ok:true,data:Object.fromEntries(STORES.map(s=>[s,st[s]]))}}
+const mine=(d,s)=>s==='meta'?d.meta.filter(x=>x.id!=='backup'):d[s];
+const buildBackup=d=>({app:'nexora',format:1,dbVersion:4,exportedAt:new Date().toISOString(),counts:Object.fromEntries(STORES.map(s=>[s,mine(d,s).length])),stores:Object.fromEntries(STORES.map(s=>[s,mine(d,s)]))});
+const useDl=()=>{const[x,setX]=useState(undefined);useEffect(()=>{let live=true;(async()=>{try{const y=window.claude&&await window.claude.use('downloads');live&&setX(y||false)}catch(e){live&&setX(false)}})();return()=>{live=false}},[]);return x};
+const dlErr=e=>e&&e.code==='declined'?'Export cancelled.':e&&e.code==='host_unavailable'?'This app can’t save files. Open NEXORA in a browser to export.':'Couldn’t save the file ('+((e&&e.code)||'error')+').';
+async function doExport(dl,d,save){await dl.save({filename:'nexora-backup-'+fmt(new Date())+'.json',data:JSON.stringify(buildBackup(d))});const rec={id:'backup',at:Date.now()};await save('meta',rec);return rec}
+const LB={tasks:'Tasks',notes:'Notes',subjects:'Subjects',sessions:'Study sessions',transactions:'Transactions',projects:'Projects',meta:'Profile settings',questions:'Questions',attempts:'Quiz and exam attempts',categories:'Custom categories',budgets:'Budgets',goals:'Savings goals',ptasks:'Project tasks',pdocs:'Project notes, bugs and roadmap',pact:'Project activity'};
+function RestoreDialog({data,name,d,replaceAll,save,close}){
+const dl=useDl(),[safe,setSafe]=useState(true),[st,setSt]=useState('idle'),[err,setErr]=useState('');
+const rows=STORES.filter(s=>mine(d,s).length||data[s].filter(x=>x.id!=='backup').length);
+const go=async()=>{setErr('');setSt('busy');let bk=d.meta.find(x=>x.id==='backup');
+if(safe&&dl){try{bk=await doExport(dl,d,save)}catch(e){setSt('idle');return setErr('Your current data wasn’t backed up ('+dlErr(e)+'), so nothing was replaced. Untick the box to continue without a safety backup.')}}
+const nd={...data,meta:[...data.meta.filter(x=>x.id!=='backup'),...(bk?[bk]:[])]};const ok=await replaceAll(nd);setSt(ok?'done':'idle');if(!ok)setErr('The restore failed, so your existing data was left untouched.')};
+if(st==='done')return html`<div><p role="status">Backup restored. NEXORA now shows the data from “${name}”.</p><div class="acts end"><button class="btn pri" autoFocus onClick=${close}>Close</button></div></div>`;
+return html`<div><p class="mt">“${name}” will replace everything currently stored in NEXORA on this device. This can’t be undone.</p>
+<div class="sc"><table class="tbl"><thead><tr><th>Data</th><th>Now</th><th>Backup</th></tr></thead><tbody>${rows.map(s=>html`<tr key=${s}><td>${LB[s]}</td><td>${mine(d,s).length}</td><td>${data[s].filter(x=>x.id!=='backup').length}</td></tr>`)}</tbody></table></div>
+<label class="fl"><input type="checkbox" disabled=${!dl} checked=${safe&&!!dl} onChange=${e=>setSafe(e.target.checked)}/> Download a backup of my current data first</label>${dl===false&&html`<p class="mt">Saving files isn’t available here, so a safety backup can’t be made.</p>`}
+${err&&html`<p class="er" role="alert">${err}</p>`}<div class="acts end"><button class="btn" autoFocus onClick=${close}>Cancel</button><button class="btn dng" disabled=${st==='busy'} onClick=${go}>Replace all data</button></div></div>`}
+function Profile({d,save,db,open}){
+const p=d.meta.find(x=>x.id==='profile'),bk=d.meta.find(x=>x.id==='backup'),[n,setN]=useState(p?p.name:''),[ok,setOk]=useState(false),dl=useDl(),[msg,setMsg]=useState(''),[errs,setErrs]=useState([]),fi=useRef(null);
+const rows=[['Tasks','tasks'],['Notes','notes'],['Subjects','subjects'],['Study sessions','sessions'],['Transactions','transactions'],['Questions','questions'],['Quiz and exam attempts','attempts'],['Custom categories','categories'],['Budgets','budgets'],['Savings goals','goals'],['Projects','projects'],['Project tasks','ptasks'],['Project notes, bugs and roadmap','pdocs']];
+const exp=async()=>{setErrs([]);try{await doExport(dl,d,save);setMsg('Backup saved.')}catch(e){setMsg(dlErr(e))}};
+const pickFile=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';setErrs([]);setMsg('');if(!f)return;if(f.size>25e6)return setErrs(['That file is larger than 25 MB, so it isn’t a NEXORA backup.']);let t;try{t=await f.text()}catch(x){return setErrs(['Couldn’t read that file.'])}const r=parseBackup(t);if(!r.ok)return setErrs(r.errors);open({t:'restore',data:r.data,name:f.name})};
+return html`<div class="stack"><div class="glass card"><h3>Your name</h3><label class="fl">Shown in your greeting<input class="in" maxLength="40" value=${n} onInput=${e=>{setN(e.target.value);setOk(false)}}/></label>
+<div class="acts end"><button class="btn pri" disabled=${!db} onClick=${async()=>setOk(await save('meta',{...p,id:'profile',name:n.trim()}))}>Save name</button></div>${ok&&html`<p class="mt" role="status">Saved.</p>`}</div>
+<div class="glass card"><h3>Backup and restore</h3><p class="mt">Your data lives only in this browser on this device. Export a backup to keep a copy or to move to another device.</p><p class="mt" role="status">${bk?'Last backup: '+new Date(bk.at).toLocaleString():'No backup made yet.'}</p>
+<div class="acts" style=${{marginTop:8}}><button class="btn pri" disabled=${!dl} onClick=${exp}>Export backup (JSON)</button><button class="btn" disabled=${!db} onClick=${()=>fi.current.click()}>Import backup…</button><input ref=${fi} type="file" accept=".json,application/json" hidden aria-label="Backup file" onChange=${pickFile}/></div>
+${dl===false&&html`<p class="mt">Saving files isn’t available in this view, so export is off.</p>`}${msg&&html`<p class="mt" role="status">${msg}</p>`}${errs.length>0&&html`<div class="er" role="alert">${errs.map((x,i)=>html`<p key=${i}>${x}</p>`)}</div>`}</div>
+<div class="glass card"><h3>Stored data</h3>${rows.map(([l,k])=>html`<div class="row" key=${k}><span class="tt">${l}</span><b>${d[k].length}</b></div>`)}
+<p class="mt">${db?'Saved on this device in IndexedDB.':'Storage isn’t available right now, so nothing is kept.'}</p></div></div>`}
+
+
+/* ===== modules/study ===== */
+const fm=m=>m<1?Math.round(m*60)+' s':m<60?Math.round(m)+' min':Math.floor(m/60)+' h '+Math.round(m%60)+' min';
+const clock=s=>z(Math.floor(s/60))+':'+z(s%60);
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const useTick=on=>{const[,t]=useState(0);useEffect(()=>{if(!on)return;const i=setInterval(()=>t(x=>x+1),1000);return()=>clearInterval(i)},[on])};
+const grade=(q,a)=>a==null||a===''?false:q.type==='written'?String(q.answer).split('|').map(x=>nz(x).trim()).includes(nz(a).trim()):a===q.answer;
+const show=(q,a)=>q.type==='mcq'?(q.options[a]==null?'–':q.options[a]):q.type==='tf'?(a==='true'?'True':a==='false'?'False':'–'):(a||'–');
+function Md({text,toggle}){return html`<div class="md">${(text||'').split('\n').map((l,i)=>{let m;
+if(m=l.match(/^(#{1,3}) (.*)/))return html`<h4 key=${i}>${m[2]}</h4>`;
+if(m=l.match(/^- \[([ xX])\] (.*)/)){const on=m[1]!==' ';return html`<div class="ck" key=${i}><button class=${'chk sm'+(on?' on':'')} aria-label=${(on?'Uncheck ':'Check ')+m[2]} onClick=${()=>toggle&&toggle(i)}>${on&&html`<${Ic} n="check" s=${12}/>`}</button><span class=${on?'dn':''}>${m[2]}</span></div>`}
+if(m=l.match(/^- (.*)/))return html`<div class="ck" key=${i}>• <span>${m[1]}</span></div>`;
+return l.trim()?html`<p key=${i}>${l}</p>`:html`<div key=${i} style=${{height:6}}></div>`})}</div>`}
+
+function SubjectForm({item,save,close}){
+const[f,setF]=useState({name:item?item.name:'',description:item?item.description||'':'',examDate:item?item.examDate||'':''}),[err,setErr]=useState(''),bz=useRef(false);
+const set=k=>e=>{setF({...f,[k]:e.target.value});setErr('')};
+const go=async()=>{if(bz.current)return;const name=f.name.trim();if(!name)return setErr('Enter a subject name.');
+bz.current=true;const k=await save('subjects',{...item,name:name.slice(0,60),description:f.description.trim().slice(0,300),examDate:f.examDate});bz.current=false;if(k)close();else setErr('Couldn’t save, so nothing was changed.')};
+return html`<div><label class="fl">Name<input class="in" autoFocus maxLength="60" value=${f.name} onInput=${set('name')} onKeyDown=${e=>e.key==='Enter'&&go()}/></label>
+<label class="fl">Description<textarea class="in" style=${{minHeight:70}} maxLength="300" value=${f.description} onInput=${set('description')}></textarea></label>
+<label class="fl">Exam date<input class="in" type="date" value=${f.examDate} onInput=${set('examDate')}/></label>
+${err&&html`<p class="er" role="alert">${err}</p>`}<div class="acts end"><button class="btn pri" onClick=${go}>Save subject</button></div></div>`}
+
+function QuestionForm({item,sid,subjects,save,remove,close,ask}){
+const[f,setF]=useState(()=>({sid:item?item.subjectId:(sid&&sid!=='all'?sid:(subjects[0]||{}).id||''),type:item?item.type:'mcq',prompt:item?item.prompt:'',opts:item&&item.type==='mcq'?[...item.options,'','','',''].slice(0,4):['','','',''],c:item&&item.type==='mcq'?item.answer:0,tf:item&&item.type==='tf'?item.answer:'true',wa:item&&item.type==='written'?item.answer:'',ex:item?item.explanation||'':'',topic:item?item.topic||'':''})),[err,setErr]=useState(''),bz=useRef(false);
+const set=k=>e=>{setF({...f,[k]:e.target.value});setErr('')};
+const go=async()=>{if(bz.current)return;const prompt=f.prompt.trim();
+if(!f.sid)return setErr('Choose a subject.');if(!prompt)return setErr('Enter the question.');
+const q={subjectId:f.sid,type:f.type,prompt:prompt.slice(0,300),explanation:f.ex.trim().slice(0,500),topic:f.topic.trim().slice(0,40)};
+if(f.type==='mcq'){const o=f.opts.map((t,i)=>({t:t.trim(),i})).filter(x=>x.t);if(o.length<2)return setErr('Enter at least two answer options.');if(new Set(o.map(x=>x.t.toLowerCase())).size<o.length)return setErr('Answer options must be different.');if(!f.opts[f.c].trim())return setErr('Mark one of the filled options as correct.');q.options=o.map(x=>x.t);q.answer=o.findIndex(x=>x.i===f.c)}
+else if(f.type==='tf')q.answer=f.tf;else{if(!f.wa.trim())return setErr('Enter the correct answer.');q.answer=f.wa.trim().slice(0,200)}
+bz.current=true;const k=await save('questions',{...item,...q});bz.current=false;if(k)close();else setErr('Couldn’t save, so nothing was changed.')};
+return html`<div>
+<label class="fl">Subject<select class="in" value=${f.sid} onChange=${set('sid')}>${subjects.map(s=>html`<option key=${s.id} value=${s.id}>${s.name}</option>`)}</select></label>
+<label class="fl">Type<select class="in" value=${f.type} onChange=${set('type')}><option value="mcq">Multiple choice</option><option value="tf">True/false</option><option value="written">Written answer</option></select></label>
+<label class="fl">Question<textarea class="in" style=${{minHeight:70}} maxLength="300" value=${f.prompt} onInput=${set('prompt')}></textarea></label>
+${f.type==='mcq'&&html`<div>${f.opts.map((o,i)=>html`<div class="acts" style=${{marginTop:8,alignItems:'center'}} key=${i}><input type="radio" name="c" aria-label=${'Correct answer '+(i+1)} checked=${f.c===i} onChange=${()=>setF({...f,c:i})}/><input class="in" style=${{marginTop:0}} aria-label=${'Option '+(i+1)} maxLength="120" value=${o} onInput=${e=>setF({...f,opts:f.opts.map((x,k)=>k===i?e.target.value:x)})}/></div>`)}</div>`}
+${f.type==='tf'&&html`<label class="fl">Correct answer<select class="in" value=${f.tf} onChange=${set('tf')}><option value="true">True</option><option value="false">False</option></select></label>`}
+${f.type==='written'&&html`<label class="fl">Correct answer (separate alternatives with |)<input class="in" maxLength="200" value=${f.wa} onInput=${set('wa')}/></label>`}
+<label class="fl">Explanation<textarea class="in" style=${{minHeight:60}} maxLength="500" value=${f.ex} onInput=${set('ex')}></textarea></label>
+<label class="fl">Topic<input class="in" maxLength="40" value=${f.topic} onInput=${set('topic')}/></label>
+${err&&html`<p class="er" role="alert">${err}</p>`}
+<div class="acts end">${item&&html`<button class="btn dng" onClick=${()=>ask('Delete this question? This can’t be undone.',async()=>{await remove('questions',item.id);close()})}>Delete</button>`}<button class="btn pri" onClick=${go}>Save question</button></div></div>`}
+
+function Setup({mode,d,ro,start}){
+const ex=mode==='exam',[sub,setSub]=useState('all'),[n,setN]=useState('10'),[min,setMin]=useState('15'),[err,setErr]=useState('');
+const pool=d.questions.filter(q=>sub==='all'||q.subjectId===sub);
+const go=()=>{const c=Math.floor(Number(n)),m=Math.floor(Number(min));if(!pool.length)return setErr('Add some questions for this subject first.');if(!(c>=1&&c<=pool.length))return setErr('Choose between 1 and '+pool.length+' questions.');if(ex&&!(m>=1&&m<=300))return setErr('Choose between 1 and 300 minutes.');setErr('');start({mode,subject:sub,qs:shuf(pool).slice(0,c),ans:{},chk:{},i:0,t0:Date.now(),endsAt:Date.now()+m*60000})};
+return html`<div class="glass card"><h3>${ex?'Exam simulator':'Start a quiz'}</h3>
+<label class="fl">Subject<select class="in" value=${sub} onChange=${e=>{setSub(e.target.value);setErr('')}}><option value="all">All subjects</option>${d.subjects.map(s=>html`<option key=${s.id} value=${s.id}>${s.name}</option>`)}</select></label>
+<label class="fl">Questions (${pool.length} available)<input class="in" type="number" min="1" max=${pool.length} inputMode="numeric" value=${n} onInput=${e=>{setN(e.target.value);setErr('')}}/></label>
+${ex&&html`<label class="fl">Time limit (minutes)<input class="in" type="number" min="1" max="300" inputMode="numeric" value=${min} onInput=${e=>{setMin(e.target.value);setErr('')}}/></label>`}
+${err&&html`<p class="er" role="alert">${err}</p>`}<div class="acts end"><button class="btn pri" disabled=${ro} onClick=${go}>${ex?'Start exam':'Start quiz'}</button></div></div>`}
+
+function Runner({run,setRun,save,ask}){
+const{mode,qs,ans,chk,i}=run,q=qs[i],ex=mode==='exam',[res,setRes]=useState(null),fin=useRef(false);
+useTick(ex&&!res);
+const left=ex?Math.max(0,Math.ceil((run.endsAt-Date.now())/1000)):0;
+const finish=async()=>{if(fin.current)return;fin.current=true;
+const items=qs.map(x=>({q:x.id,sid:x.subjectId,topic:x.topic||'',ok:grade(x,ans[x.id])})),sc=items.filter(x=>x.ok).length;
+const at={kind:mode,subjectId:run.subject==='all'?null:run.subject,score:sc,total:qs.length,pct:Math.round(sc/qs.length*100),secs:Math.round((Date.now()-run.t0)/1000),items,at:Date.now()};
+setRes({at,saved:await save('attempts',at)})};
+useEffect(()=>{if(ex&&!res&&left<=0)finish()});
+if(res){const T={};res.at.items.forEach(x=>{const k=x.topic||'No topic';(T[k]=T[k]||[0,0])[0]+=x.ok?1:0;T[k][1]++});const bad=qs.filter(x=>!grade(x,ans[x.id]));
+return html`<div class="stack"><div class="glass card"><h3>${ex?'Exam':'Quiz'} result</h3><b class="big" role="status">${res.at.score}/${res.at.total}</b><p class="mt">${res.at.pct}% · ${clock(res.at.secs)}</p>${!res.saved&&html`<p class="er" role="alert">This result couldn’t be saved.</p>`}
+<p class="sub">Performance by topic</p>${Object.entries(T).map(([k,[a,b]])=>html`<div class="row" key=${k}><span class="tt">${k}</span><b>${Math.round(a/b*100)}% (${a}/${b})</b></div>`)}</div>
+<div class="glass card"><h3>Review incorrect answers</h3>${bad.length?bad.map(x=>html`<div class="row" key=${x.id}><span class="tt"><span>${x.prompt}</span><span class="mt">Your answer: ${show(x,ans[x.id])}</span><span class="mt">Correct: ${show(x,x.answer)}</span>${x.explanation&&html`<span class="mt">${x.explanation}</span>`}</span></div>`):html`<p class="mt">Every answer was correct.</p>`}</div>
+<div class="acts end"><button class="btn pri" onClick=${()=>setRun(null)}>Done</button></div></div>`}
+const setA=v=>setRun({...run,ans:{...ans,[q.id]:v}}),lock=!ex&&chk[q.id],a=ans[q.id],ok=grade(q,a);
+const oc=(k,c)=>'opt'+(a===k?' on':'')+(lock&&k===q.answer?' ok':'')+(lock&&a===k&&k!==q.answer?' bad':'');
+return html`<div class="glass card"><div class="sh"><h3>${ex?'Exam':'Quiz'} · ${i+1}/${qs.length}</h3><span class="acts">${ex&&html`<b role="timer" class=${left<60?'late':''}>${clock(left)}</b>`}<button class="btn sm" onClick=${()=>ask('Quit without saving this '+(ex?'exam':'quiz')+'?',()=>setRun(null),'Quit')}>Quit</button></span></div>
+<p class="qp" style=${{fontSize:17,marginBottom:12}}>${q.prompt}</p>
+${q.type==='mcq'?q.options.map((o,k)=>html`<button key=${k} class=${oc(k)} aria-pressed=${a===k} disabled=${lock} onClick=${()=>setA(k)}>${o}</button>`):q.type==='tf'?['true','false'].map(v=>html`<button key=${v} class=${oc(v)} aria-pressed=${a===v} disabled=${lock} onClick=${()=>setA(v)}>${v==='true'?'True':'False'}</button>`):html`<input class="in" aria-label="Your answer" disabled=${lock} value=${a||''} onInput=${e=>setA(e.target.value)} placeholder="Type your answer"/>`}
+${lock&&html`<p class=${ok?'mt':'er'} role="status"><b>${ok?'Correct.':'Not quite. Answer: '+show(q,q.answer)}</b> ${q.explanation}</p>`}
+<div class="acts end">${ex&&i>0&&html`<button class="btn" onClick=${()=>setRun({...run,i:i-1})}>Previous</button>`}
+${!ex&&!lock&&html`<button class="btn pri" disabled=${a==null||a===''} onClick=${()=>setRun({...run,chk:{...chk,[q.id]:1}})}>Check answer</button>`}
+${(ex||lock)&&i<qs.length-1&&html`<button class="btn pri" onClick=${()=>setRun({...run,i:i+1})}>Next</button>`}
+${!ex&&lock&&i===qs.length-1&&html`<button class="btn pri" onClick=${finish}>Finish quiz</button>`}
+${ex&&html`<button class="btn pri" onClick=${()=>ask('Submit now? '+qs.filter(x=>ans[x.id]==null||ans[x.id]==='').length+' unanswered.',finish,'Submit')}>Submit exam</button>`}</div></div>`}
+
+function Study({d,save,remove,ask,ro,open,run,setRun}){
+const[v,setV]=useState('Overview'),[fs,setFs]=useState('all'),[nq,setNq]=useState(''),[ss,setSs]=useState('');
+const today=fmt(new Date()),act=d.sessions.find(s=>!s.end);useTick(!!act);
+if(run)return html`<${Runner} run=${run} setRun=${setRun} save=${save} ask=${ask}/>`;
+const SN=id=>(d.subjects.find(s=>s.id===id)||{}).name||(id?'Deleted subject':'No subject');
+const items=d.attempts.flatMap(a=>a.items||[]),pct=a=>a.length?Math.round(a.filter(x=>x.ok).length/a.length*100):null;
+const mins=sum(d.sessions.map(s=>s.minutes)),wk=[...Array(7)].map((_,i)=>{const k=fmt(new Date(Date.now()-(6-i)*864e5));return{k,m:sum(d.sessions.filter(s=>s.end&&fmt(new Date(s.start))===k).map(s=>s.minutes))}});
+const up=d.subjects.filter(s=>s.examDate&&s.examDate>=today).sort((a,b)=>a.examDate.localeCompare(b.examDate)),dl=s=>Math.round((Date.parse(s.examDate)-Date.parse(today))/864e5);
+const cur=d.subjects.some(s=>s.id===ss)?ss:(d.subjects[0]||{}).id;
+const start=()=>save('sessions',{subjectId:cur,start:Date.now(),end:null,minutes:0});
+const stop=()=>save('sessions',{...act,end:Date.now(),minutes:Math.round((Date.now()-act.start)/600)/100});
+const delSub=s=>ask('Delete “'+s.name+'” with all its notes, questions, study sessions and quiz results? This can’t be undone.',async()=>{for(const[st,rows]of[['notes',d.notes],['questions',d.questions],['sessions',d.sessions],['attempts',d.attempts]])for(const x of rows.filter(y=>y.subjectId===s.id))if(!await remove(st,x.id))return;await remove('subjects',s.id)});
+const tog=(n,i)=>{const L=n.body.split('\n');L[i]=L[i].startsWith('- [ ]')?L[i].replace('- [ ]','- [x]'):L[i].replace(/^- \[[xX]\]/,'- [ ]');save('notes',{...n,body:L.join('\n')})};
+const Sel=(val,fn)=>html`<select class="in" style=${{marginTop:0}} aria-label="Subject filter" value=${val} onChange=${e=>fn(e.target.value)}><option value="all">All subjects</option>${d.subjects.map(s=>html`<option key=${s.id} value=${s.id}>${s.name}</option>`)}</select>`;
+const hr=a=>html`<div class="row" key=${a.id}><span class="tt"><span>${a.score}/${a.total} · ${a.pct}%</span><span class="mt">${new Date(a.at).toLocaleDateString()} · ${a.subjectId?SN(a.subjectId):'All subjects'} · ${clock(a.secs)}</span></span></div>`;
+const hist=k=>{const H=d.attempts.filter(a=>a.kind===k).sort((a,b)=>b.at-a.at).slice(0,8);return html`<div class="glass card"><h3>${k==='exam'?'Exam':'Quiz'} history</h3>${H.length?H.map(hr):html`<p class="mt">Nothing taken yet.</p>`}</div>`};
+const V={
+Overview:()=>html`<div class="stack"><div class="grid g4">
+<${Tile} i="book" l="Subjects" v=${d.subjects.length} s=${up.length?up.length+' upcoming exam'+(up.length>1?'s':''):'No exams scheduled'} on=${()=>setV('Subjects')}/>
+<${Tile} i="check" l="Study time" v=${fm(mins)} s=${fm(sum(wk.map(w=>w.m)))+' this week'} on=${()=>setV('Stats')}/>
+<${Tile} i="note" l="Quiz accuracy" v=${pct(items)==null?'–':pct(items)+'%'} s=${d.attempts.length?d.attempts.length+' attempts':'No attempts yet'} on=${()=>setV('Quiz')}/>
+<${Tile} i="search" l="Questions" v=${d.questions.length} s=${d.questions.length?'in your bank':'None yet'} on=${()=>setV('Quiz')}/></div>
+<div class="glass card"><div class="sh"><h3>Study session</h3></div>${act?html`<div><p class="mt">${SN(act.subjectId)}</p><b class="big" role="timer">${clock(Math.floor((Date.now()-act.start)/1000))}</b><div class="acts end"><button class="btn pri" onClick=${stop}>Stop session</button></div></div>`:d.subjects.length?html`<div class="acts"><select class="in" style=${{marginTop:0}} aria-label="Session subject" value=${cur} onChange=${e=>setSs(e.target.value)}>${d.subjects.map(s=>html`<option key=${s.id} value=${s.id}>${s.name}</option>`)}</select><button class="btn pri" disabled=${ro} onClick=${start}>Start</button></div>`:html`<${Empty} icon="book" text="Add a subject to track study time."/>`}</div>
+<div class="glass card"><h3>Upcoming exams</h3>${up.length?up.map(s=>html`<div class="row" key=${s.id}><span class="tt"><span>${s.name}</span><span class="mt">${s.examDate}</span></span><b>${dl(s)?dl(s)+' d':'Today'}</b></div>`):html`<p class="mt">Set an exam date on a subject to see it here.</p>`}</div></div>`,
+Subjects:()=>html`<div class="stack"><div class="sh"><h3>Subjects</h3><button class="btn pri sm" disabled=${ro} onClick=${()=>open({t:'subject'})}><${Ic} n="plus" s=${16}/>Add subject</button></div>
+${d.subjects.length?[...d.subjects].sort((a,b)=>a.name.localeCompare(b.name)).map(s=>html`<div class="glass card" key=${s.id}><h3>${s.name}</h3>${s.description&&html`<p class="mt">${s.description}</p>`}<p class="mt">${[s.examDate&&'Exam '+s.examDate,d.notes.filter(n=>n.subjectId===s.id).length+' notes',d.questions.filter(q=>q.subjectId===s.id).length+' questions',fm(sum(d.sessions.filter(x=>x.subjectId===s.id).map(x=>x.minutes)))].filter(Boolean).join(' · ')}</p><div class="acts end"><button class="btn sm" disabled=${ro} onClick=${()=>open({t:'subject',item:s})}>Edit</button><button class="btn sm dng" disabled=${ro} onClick=${()=>delSub(s)}>Delete</button></div></div>`):html`<div class="glass card"><${Empty} icon="book" text="No subjects yet."><button class="btn pri sm" disabled=${ro} onClick=${()=>open({t:'subject'})}>Add your first subject</button><//></div>`}</div>`,
+Notes:()=>{const w=nz(nq).split(/\s+/).filter(Boolean),L=d.notes.filter(n=>(fs==='all'||n.subjectId===fs)&&w.every(x=>nz((n.title||'')+' '+n.body).includes(x))).sort((a,b)=>b.updatedAt-a.updatedAt);
+return html`<div class="stack"><div class="sh"><h3>Notes</h3><button class="btn pri sm" disabled=${ro} onClick=${()=>open({t:'note',sid:fs==='all'?'':fs})}><${Ic} n="plus" s=${16}/>New note</button></div>
+<div class="acts"><input class="in" style=${{marginTop:0}} type="search" aria-label="Search notes" placeholder="Search notes" value=${nq} onInput=${e=>setNq(e.target.value)}/>${Sel(fs,setFs)}</div>
+${L.length?L.map(n=>html`<div class="glass card" key=${n.id}><div class="sh"><h3>${n.title||'Untitled note'}</h3><span class="pill">${SN(n.subjectId||'')}</span></div><${Md} text=${n.body} toggle=${i=>tog(n,i)}/><div class="acts end"><button class="btn sm" disabled=${ro} onClick=${()=>open({t:'note',item:n})}>Edit</button></div></div>`):html`<div class="glass card"><${Empty} icon="note" text="No notes found."/></div>`}</div>`},
+Quiz:()=>{const Q=d.questions.filter(q=>fs==='all'||q.subjectId===fs);
+return html`<div class="stack"><${Setup} mode="quiz" d=${d} ro=${ro} start=${setRun}/>
+<div class="glass card"><div class="sh"><h3>Question bank</h3><button class="btn pri sm" disabled=${ro||!d.subjects.length} onClick=${()=>open({t:'question',sid:fs})}><${Ic} n="plus" s=${16}/>Add question</button></div>${Sel(fs,setFs)}
+${!d.subjects.length?html`<p class="mt" style=${{marginTop:12}}>Add a subject first, then write questions for it.</p>`:Q.length?Q.map(q=>html`<div class="row" key=${q.id}><button class="tt" onClick=${()=>open({t:'question',item:q})}><span>${q.prompt}</span><span class="mt">${[{mcq:'Multiple choice',tf:'True/false',written:'Written'}[q.type],SN(q.subjectId),q.topic].filter(Boolean).join(' · ')}</span></button></div>`):html`<${Empty} icon="note" text="No questions yet."/>`}</div>${hist('quiz')}</div>`},
+Exam:()=>html`<div class="stack"><${Setup} mode="exam" d=${d} ro=${ro} start=${setRun}/>${hist('exam')}</div>`,
+Stats:()=>{const att=[...d.attempts].sort((a,b)=>a.at-b.at).slice(-10),bs={},bt={};items.forEach(x=>{(bs[x.sid]=bs[x.sid]||[]).push(x);if(x.topic)(bt[x.topic]=bt[x.topic]||[]).push(x)});
+const weak=Object.entries(bt).map(([t,a])=>({t,n:a.length,p:pct(a)})).filter(x=>x.n>=2&&x.p<70).sort((a,b)=>a.p-b.p).slice(0,5),mx=Math.max(1,...wk.map(w=>w.m));
+return html`<div class="stack"><div class="glass card"><div class="sh"><h3>Study time, last 7 days</h3><span class="mt">${fm(sum(wk.map(w=>w.m)))}</span></div><div class="bars">${wk.map(w=>html`<div key=${w.k}><b class=${w.m?'':'z'} style=${{height:Math.max(4,w.m/mx*64)+'px'}} title=${fm(w.m)}></b><small>${w.k.slice(8)}</small></div>`)}</div></div>
+<div class="glass card"><h3>Score history</h3>${att.length?html`<div class="bars">${att.map(a=>html`<div key=${a.id}><b style=${{height:Math.max(4,a.pct*.64)+'px'}} title=${a.pct+'%'}></b><small>${a.pct}</small></div>`)}</div>`:html`<p class="mt">Take a quiz or exam to see scores here.</p>`}</div>
+<div class="glass card"><h3>Subject performance</h3>${Object.keys(bs).length?Object.entries(bs).map(([k,a])=>html`<div class="row" key=${k}><span class="tt">${SN(k)}</span><b>${pct(a)}%</b></div>`):html`<p class="mt">No answered questions yet.</p>`}</div>
+<div class="glass card"><h3>Weak topics</h3>${weak.length?weak.map(x=>html`<div class="row" key=${x.t}><span class="tt">${x.t}</span><b>${x.p}% (${x.n} answers)</b></div>`):html`<p class="mt">${Object.keys(bt).length?'No weak topics. Every topic is at 70% or higher.':'Give questions a topic and answer a few to find weak spots.'}</p>`}</div></div>`}};
+return html`<div><div class="seg" role="group" aria-label="Study sections">${Object.keys(V).map(t=>html`<button key=${t} class=${'btn sm'+(v===t?' pri':'')} aria-pressed=${v===t} onClick=${()=>setV(t)}>${t}</button>`)}</div>${V[v]()}</div>`}
+
+/* ===== modules/finance ===== */
+const EXP=['Food','Transportation','Education','Entertainment','Shopping','Savings','Other'],INC=['Salary','Allowance','Gift','Other income'];
+const mo0=()=>fmt(new Date()).slice(0,7);
+const shift=(m,n)=>{const[y,k]=m.split('-').map(Number),x=new Date(y,k-1+n,1);return x.getFullYear()+'-'+z(x.getMonth()+1)};
+const mlab=m=>{const[y,k]=m.split('-').map(Number);return new Date(y,k-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'})};
+const ml=m=>{const[y,k]=m.split('-').map(Number);return new Date(y,k-1,1).toLocaleDateString(undefined,{month:'short'})};
+const num=s=>{const t=String(s==null?'':s).trim();return /^\d+$/.test(t)||/^\d{1,3}([.,\s]\d{3})+$/.test(t)?Number(t.replace(/[.,\s]/g,'')):NaN};
+const AMT='Enter a whole-rupiah amount, for example 50000 or 50.000.';
+const csvCell=v=>{let s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+const toCsv=a=>'\ufeff'+['Date,Type,Category,Description,Amount (IDR)',...[...a].sort((x,y)=>x.date.localeCompare(y.date)).map(t=>[t.date,t.type,t.category,t.description||'',t.amount].map(csvCell).join(','))].join('\r\n');
+const Pb=({p,c,label})=>html`<div class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow=${Math.round(Math.min(100,p))} aria-label=${label}><i class=${c||''} style=${{width:Math.min(100,Math.max(0,p))+'%'}}></i></div>`;
+const TxRow=({t,open})=>html`<div class="row"><button class="tt" onClick=${()=>open({t:'tx',item:t})}><span>${t.description||t.category}</span><span class="mt">${t.category} · ${t.date}</span></button><b class=${t.type==='income'?'inc':'exp'}>${t.type==='income'?'+ ':'− '}${idr(t.amount)}</b></div>`;
+const est=g=>{const rem=Math.max(0,g.target-(g.saved||0));if(!rem)return'Goal reached.';if(!(g.monthly>0))return'Add a monthly saving plan to see an estimate.';const n=Math.ceil(rem/g.monthly),x=new Date();x.setDate(1);x.setMonth(x.getMonth()+n);return'At '+idr(g.monthly)+' a month: about '+n+' month'+(n>1?'s':'')+' to go, around '+x.toLocaleDateString(undefined,{month:'long',year:'numeric'})+'.'};
+const bl=(s,l)=>s>l?'Over budget by '+idr(s-l):s>=l*.8?'Close to the limit · '+idr(l-s)+' left':idr(l-s)+' left';
+const catsOf=(d,k)=>[...(k==='income'?INC:EXP),...d.categories.filter(c=>c.kind===k).map(c=>c.name)];
+
+function TxForm({item,kind,d,save,remove,close,ask}){
+const[f,setF]=useState(()=>{const ty=item?item.type:kind||'expense';return{type:ty,amount:item?String(item.amount):'',cat:item?item.category:catsOf(d,ty)[0],date:item?item.date:fmt(new Date()),desc:item?item.description||'':''}}),[err,setErr]=useState(''),bz=useRef(false);
+const set=k=>e=>{setF({...f,[k]:e.target.value});setErr('')};
+const list=[...new Set([...catsOf(d,f.type),...(item&&item.type===f.type?[item.category]:[])])];
+const tt=ty=>{setF({...f,type:ty,cat:catsOf(d,ty).includes(f.cat)?f.cat:catsOf(d,ty)[0]});setErr('')};
+const go=async()=>{if(bz.current)return;const a=num(f.amount);if(!(a>0))return setErr(AMT);if(a>1e12)return setErr('That amount is too large.');
+if(!/^\d{4}-\d{2}-\d{2}$/.test(f.date)||isNaN(Date.parse(f.date)))return setErr('Choose a valid date.');
+bz.current=true;const k=await save('transactions',{...item,type:f.type,amount:a,category:f.cat,date:f.date,description:f.desc.trim().slice(0,100)});bz.current=false;if(k)close();else setErr('Couldn’t save, so nothing was changed.')};
+return html`<div><div class="acts">${['expense','income'].map(ty=>html`<button key=${ty} class=${'btn'+(f.type===ty?' pri':'')} aria-pressed=${f.type===ty} onClick=${()=>tt(ty)}>${ty==='expense'?'Expense':'Income'}</button>`)}</div>
+<label class="fl">Amount (IDR)<input class="in" autoFocus inputMode="numeric" value=${f.amount} onInput=${set('amount')} onKeyDown=${e=>e.key==='Enter'&&go()}/></label>
+<label class="fl">Category<select class="in" value=${f.cat} onChange=${set('cat')}>${list.map(c=>html`<option key=${c} value=${c}>${c}</option>`)}</select></label>
+<label class="fl">Date<input class="in" type="date" value=${f.date} onInput=${set('date')}/></label>
+<label class="fl">Description<input class="in" maxLength="100" value=${f.desc} onInput=${set('desc')}/></label>
+${err&&html`<p class="er" role="alert">${err}</p>`}
+<div class="acts end">${item&&html`<button class="btn dng" onClick=${()=>ask('Delete this transaction? This can’t be undone.',async()=>{await remove('transactions',item.id);close()})}>Delete</button>`}<button class="btn pri" onClick=${go}>Save transaction</button></div></div>`}
+
+function BudgetForm({item,d,save,remove,close,ask}){
+const used=new Set(d.budgets.map(b=>b.category)),opts=['*',...catsOf(d,'expense')].filter(c=>item?c===item.category:!used.has(c));
+const[f,setF]=useState({cat:item?item.category:opts[0]||'',limit:item?String(item.limit):''}),[err,setErr]=useState(''),bz=useRef(false);
+const go=async()=>{if(bz.current)return;if(!f.cat)return setErr('Every category already has a budget.');const l=num(f.limit);if(!(l>0))return setErr(AMT);if(l>1e13)return setErr('That amount is too large.');
+bz.current=true;const k=await save('budgets',{...item,category:f.cat,limit:l});bz.current=false;if(k)close();else setErr('Couldn’t save, so nothing was changed.')};
+return html`<div><label class="fl">Category<select class="in" disabled=${!!item} value=${f.cat} onChange=${e=>{setF({...f,cat:e.target.value});setErr('')}}>${opts.map(c=>html`<option key=${c} value=${c}>${c==='*'?'Overall monthly budget':c}</option>`)}</select></label>
+<label class="fl">Monthly limit (IDR)<input class="in" autoFocus inputMode="numeric" value=${f.limit} onInput=${e=>{setF({...f,limit:e.target.value});setErr('')}} onKeyDown=${e=>e.key==='Enter'&&go()}/></label>
+${err&&html`<p class="er" role="alert">${err}</p>`}<div class="acts end">${item&&html`<button class="btn dng" onClick=${()=>ask('Delete this budget? Your transactions are not affected.',async()=>{await remove('budgets',item.id);close()})}>Delete</button>`}<button class="btn pri" onClick=${go}>Save budget</button></div></div>`}
+
+function GoalForm({item,save,remove,close,ask}){
+const[f,setF]=useState({name:item?item.name:'',target:item?String(item.target):'',saved:item&&item.saved?String(item.saved):'',monthly:item&&item.monthly?String(item.monthly):''}),[err,setErr]=useState(''),bz=useRef(false);
+const set=k=>e=>{setF({...f,[k]:e.target.value});setErr('')};
+const go=async()=>{if(bz.current)return;const name=f.name.trim(),t=num(f.target),sv=f.saved.trim()?num(f.saved):0,m=f.monthly.trim()?num(f.monthly):0;
+if(!name)return setErr('Enter a goal name.');if(!(t>0))return setErr('Target: '+AMT);if(isNaN(sv))return setErr('Saved so far: '+AMT);if(isNaN(m))return setErr('Monthly plan: '+AMT);if(t>1e13||sv>1e13||m>1e13)return setErr('That amount is too large.');
+bz.current=true;const k=await save('goals',{...item,name:name.slice(0,60),target:t,saved:sv,monthly:m});bz.current=false;if(k)close();else setErr('Couldn’t save, so nothing was changed.')};
+return html`<div><label class="fl">Goal name<input class="in" autoFocus maxLength="60" value=${f.name} onInput=${set('name')}/></label>
+<label class="fl">Target amount (IDR)<input class="in" inputMode="numeric" value=${f.target} onInput=${set('target')}/></label>
+<label class="fl">Saved so far (IDR)<input class="in" inputMode="numeric" value=${f.saved} onInput=${set('saved')}/></label>
+<label class="fl">Monthly saving plan (IDR, optional)<input class="in" inputMode="numeric" value=${f.monthly} onInput=${set('monthly')}/></label>
+${err&&html`<p class="er" role="alert">${err}</p>`}<div class="acts end">${item&&html`<button class="btn dng" onClick=${()=>ask('Delete the goal “'+item.name+'”? This can’t be undone.',async()=>{await remove('goals',item.id);close()})}>Delete</button>`}<button class="btn pri" onClick=${go}>Save goal</button></div></div>`}
+
+function FundForm({item,save,close}){
+const[a,setA]=useState(''),[err,setErr]=useState(''),bz=useRef(false);
+const go=async()=>{if(bz.current)return;const n=num(a);if(!(n>0))return setErr(AMT);if(n>1e13)return setErr('That amount is too large.');
+bz.current=true;const k=await save('goals',{...item,saved:(item.saved||0)+n});bz.current=false;if(k)close();else setErr('Couldn’t save, so nothing was changed.')};
+return html`<div><p class="mt">${item.name}: ${idr(item.saved||0)} of ${idr(item.target)} saved.</p><label class="fl">Amount to add (IDR)<input class="in" autoFocus inputMode="numeric" value=${a} onInput=${e=>{setA(e.target.value);setErr('')}} onKeyDown=${e=>e.key==='Enter'&&go()}/></label>
+${err&&html`<p class="er" role="alert">${err}</p>`}<div class="acts end"><button class="btn pri" onClick=${go}>Add funds</button></div></div>`}
+
+function Finance({d,save,remove,ask,ro,open}){
+const[v,setV]=useState('Overview'),[mo,setMo]=useState(mo0),[tf,setTf]=useState('all'),[tc,setTc]=useState('all'),[tq,setTq]=useState(''),[tw,setTw]=useState('month'),[nc,setNc]=useState(''),[nk,setNk]=useState('expense'),[cerr,setCerr]=useState(''),[msg,setMsg]=useState(''),[dl,setDl]=useState(undefined);
+useEffect(()=>{let live=true;(async()=>{try{const x=window.claude&&await window.claude.use('downloads');live&&setDl(x||false)}catch(e){live&&setDl(false)}})();return()=>{live=false}},[]);
+const T=d.transactions,inM=T.filter(t=>t.date.slice(0,7)===mo),S=(a,ty)=>sum(a.filter(t=>t.type===ty).map(t=>t.amount));
+const bal=S(T,'income')-S(T,'expense'),inc=S(inM,'income'),exp=S(inM,'expense'),B=d.budgets,ob=B.find(b=>b.category==='*');
+const spent=c=>sum(inM.filter(t=>t.type==='expense'&&t.category===c).map(t=>t.amount));
+const warn=B.map(b=>({b,s:b.category==='*'?exp:spent(b.category)})).filter(x=>x.s>=x.b.limit*.8).sort((a,b)=>b.s/b.b.limit-a.s/a.b.limit);
+const gT=sum(d.goals.map(g=>g.target)),gS=sum(d.goals.map(g=>Math.min(g.saved||0,g.target)));
+const allCats=[...new Set([...EXP,...INC,...d.categories.map(c=>c.name),...T.map(t=>t.category)])];
+const Mn=()=>html`<div class="acts" style=${{justifyContent:'space-between',alignItems:'center'}}><button class="btn ic" aria-label="Previous month" onClick=${()=>setMo(shift(mo,-1))}><${Ic} n="left"/></button><b role="status">${mlab(mo)}</b><button class="btn ic" aria-label="Next month" onClick=${()=>setMo(shift(mo,1))}><${Ic} n="right"/></button></div>`;
+const Br=(name,s,l,b)=>html`<div class="row" key=${name}><div class="bt"><span><b>${name==='*'?'Overall':name}</b> · ${idr(s)} of ${idr(l)}</span><${Pb} p=${s/l*100} c=${s>l?'d':s>=l*.8?'w':''} label=${(name==='*'?'Overall':name)+' budget used'}/><span class=${'mt'+(s>=l*.8?' late':'')}>${bl(s,l)}</span></div><button class="btn sm" disabled=${ro} onClick=${()=>open({t:'budget',item:b})}>Edit</button></div>`;
+const addCat=async()=>{const n=nc.trim();if(!n)return setCerr('Enter a category name.');if(n.length>30)return setCerr('Keep it under 30 characters.');if(catsOf(d,nk).some(c=>c.toLowerCase()===n.toLowerCase()))return setCerr('That category already exists.');if(await save('categories',{name:n,kind:nk})){setNc('');setCerr('')}else setCerr('Couldn’t save the category.')};
+const delCat=c=>{const n=T.filter(t=>t.category===c.name&&t.type===c.kind).length;if(n)return setCerr('“'+c.name+'” is used by '+n+' transaction'+(n>1?'s':'')+', so it can’t be deleted.');setCerr('');ask('Delete the category “'+c.name+'”? Its budget, if any, is removed too.',async()=>{const bb=c.kind==='expense'&&B.find(b=>b.category===c.name);if(bb&&!await remove('budgets',bb.id))return;await remove('categories',c.id)})};
+const exp2=async all=>{const rows=all?T:inM;if(!rows.length)return setMsg('There are no transactions to export.');try{await dl.save({filename:'nexora-transactions-'+(all?'all':mo)+'.csv',data:toCsv(rows)});setMsg('CSV export started.')}catch(e){setMsg(e&&e.code==='declined'?'Export cancelled.':e&&e.code==='host_unavailable'?'This app can’t save files. Open NEXORA in a browser to export.':'Couldn’t export the CSV ('+((e&&e.code)||'error')+').')}};
+const addB=html`<div class="acts"><button class="btn pri sm" disabled=${ro} onClick=${()=>open({t:'tx',kind:'income'})}><${Ic} n="plus" s=${16}/>Add income</button><button class="btn pri sm" disabled=${ro} onClick=${()=>open({t:'tx',kind:'expense'})}><${Ic} n="plus" s=${16}/>Add expense</button></div>`;
+const V={
+Overview:()=>html`<div class="stack"><${Mn}/><div class="grid g4">
+<${Tile} i="wallet" l="Balance" v=${idr(bal)} s=${T.length?'All time · '+T.length+' transactions':'No transactions yet'} on=${()=>{setTf('all');setTw('all');setV('Transactions')}}/>
+<${Tile} i="plus" l="Income" v=${idr(inc)} s=${mlab(mo)} on=${()=>{setTf('income');setTw('month');setV('Transactions')}}/>
+<${Tile} i="x" l="Expenses" v=${idr(exp)} s=${mlab(mo)} on=${()=>{setTf('expense');setTw('month');setV('Transactions')}}/>
+<${Tile} i="check" l="Net" v=${idr(inc-exp)} s=${mlab(mo)} on=${()=>setV('Reports')}/>
+<${Tile} i="note" l="Budget left" v=${ob?idr(ob.limit-exp):'Not set'} s=${ob?'of '+idr(ob.limit):'Set one in Budgets'} on=${()=>setV('Budgets')}/>
+<${Tile} i="folder" l="Savings" v=${gT?Math.round(gS/gT*100)+'%':'–'} s=${gT?idr(gS)+' of '+idr(gT):'No goals yet'} on=${()=>setV('Goals')}/></div>
+<div class="glass card"><h3>Spending warnings</h3>${warn.length?warn.map(x=>Br(x.b.category,x.s,x.b.limit,x.b)):html`<p class="mt">${B.length?'No budget is close to its limit this month.':'Set budgets to get spending warnings.'}</p>`}</div>
+<div class="glass card"><div class="sh"><h3>Recent transactions</h3>${addB}</div>${T.length?[...T].sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt).slice(0,5).map(t=>html`<${TxRow} key=${t.id} t=${t} open=${open}/>`):html`<${Empty} icon="wallet" text="No transactions yet."/>`}</div></div>`,
+Transactions:()=>{const w=nz(tq).split(/\s+/).filter(Boolean),L=T.filter(t=>(tw==='all'||t.date.slice(0,7)===mo)&&(tf==='all'||t.type===tf)&&(tc==='all'||t.category===tc)&&w.every(x=>nz((t.description||'')+' '+t.category).includes(x))).sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt);
+return html`<div class="stack"><div class="sh"><h3>Transactions</h3></div>${addB}${tw==='month'&&html`<${Mn}/>`}
+<div class="f2"><select class="in" aria-label="Type filter" value=${tf} onChange=${e=>setTf(e.target.value)}><option value="all">All types</option><option value="income">Income</option><option value="expense">Expenses</option></select><select class="in" aria-label="Category filter" value=${tc} onChange=${e=>setTc(e.target.value)}><option value="all">All categories</option>${allCats.map(c=>html`<option key=${c} value=${c}>${c}</option>`)}</select>
+<select class="in" aria-label="Period" value=${tw} onChange=${e=>setTw(e.target.value)}><option value="month">${mlab(mo)}</option><option value="all">All time</option></select><input class="in" type="search" aria-label="Search transactions" placeholder="Search" value=${tq} onInput=${e=>setTq(e.target.value)}/></div>
+<div class="glass card"><p class="mt" role="status">${L.length} transaction${L.length===1?'':'s'} · income ${idr(S(L,'income'))} · expenses ${idr(S(L,'expense'))}</p>${L.length?L.map(t=>html`<${TxRow} key=${t.id} t=${t} open=${open}/>`):html`<${Empty} icon="wallet" text=${T.length?'No transactions match these filters.':'No transactions yet.'}/>`}</div></div>`},
+Budgets:()=>html`<div class="stack"><${Mn}/><div class="glass card"><div class="sh"><h3>Monthly budget</h3><button class="btn pri sm" disabled=${ro} onClick=${()=>open({t:'budget'})}><${Ic} n="plus" s=${16}/>Add budget</button></div>
+${ob?Br('*',exp,ob.limit,ob):html`<p class="mt">No overall monthly budget yet. Add one with “Add budget”.</p>`}</div>
+<div class="glass card"><h3>Category budgets</h3>${B.filter(b=>b.category!=='*').length?B.filter(b=>b.category!=='*').sort((a,b)=>a.category.localeCompare(b.category)).map(b=>Br(b.category,spent(b.category),b.limit,b)):html`<p class="mt">No category budgets yet.</p>`}</div>
+<div class="glass card"><h3>Categories</h3><p class="mt">Built in: ${EXP.join(', ')}. Income: ${INC.join(', ')}.</p>${d.categories.map(c=>html`<div class="row" key=${c.id}><span class="tt">${c.name}<span class="mt">${c.kind==='income'?'Income':'Expense'} category</span></span><button class="btn sm dng" disabled=${ro} aria-label=${'Delete category '+c.name} onClick=${()=>delCat(c)}>Delete</button></div>`)}
+<div class="acts" style=${{marginTop:12}}><select class="in" style=${{marginTop:0,width:'auto'}} aria-label="Category kind" value=${nk} onChange=${e=>setNk(e.target.value)}><option value="expense">Expense</option><option value="income">Income</option></select><input class="in" style=${{marginTop:0}} maxLength="30" aria-label="New category name" placeholder="New category" value=${nc} onInput=${e=>{setNc(e.target.value);setCerr('')}} onKeyDown=${e=>e.key==='Enter'&&addCat()}/><button class="btn pri" disabled=${ro} onClick=${addCat}>Add</button></div>${cerr&&html`<p class="er" role="alert">${cerr}</p>`}</div></div>`,
+Goals:()=>html`<div class="stack"><div class="sh"><h3>Savings goals</h3><button class="btn pri sm" disabled=${ro} onClick=${()=>open({t:'goal'})}><${Ic} n="plus" s=${16}/>Add goal</button></div>
+${d.goals.length?[...d.goals].sort((a,b)=>a.createdAt-b.createdAt).map(g=>{const sv=g.saved||0,p=Math.min(100,Math.round(sv/g.target*100));return html`<div class="glass card" key=${g.id}><h3>${g.name}</h3><p class="mt">${idr(sv)} of ${idr(g.target)} · ${p}%</p><${Pb} p=${p} label=${g.name+' progress'}/><p class="mt" style=${{marginTop:8}}>${est(g)}</p><div class="acts end"><button class="btn sm" disabled=${ro||sv>=g.target} onClick=${()=>open({t:'fund',item:g})}>Add funds</button><button class="btn sm" disabled=${ro} onClick=${()=>open({t:'goal',item:g})}>Edit</button></div></div>`}):html`<div class="glass card"><${Empty} icon="folder" text="No savings goals yet."><button class="btn pri sm" disabled=${ro} onClick=${()=>open({t:'goal'})}>Create your first goal</button><//></div>`}</div>`,
+Reports:()=>{const ms=[...Array(6)].map((_,i)=>shift(mo,i-5)).map(m=>{const a=T.filter(t=>t.date.slice(0,7)===m);return{m,i:S(a,'income'),e:S(a,'expense')}}),mx=Math.max(1,...ms.flatMap(x=>[x.i,x.e]));
+const bc={};inM.filter(t=>t.type==='expense').forEach(t=>{bc[t.category]=(bc[t.category]||0)+t.amount});const cl=Object.entries(bc).sort((a,b)=>b[1]-a[1]);
+return html`<div class="stack"><${Mn}/><div class="grid"><${Tile} i="plus" l="Income" v=${idr(inc)} s=${inM.filter(t=>t.type==='income').length+' entries'}/><${Tile} i="x" l="Expenses" v=${idr(exp)} s=${inM.filter(t=>t.type==='expense').length+' entries'}/></div>
+<div class="glass card"><div class="sh"><h3>Income vs expenses</h3><span class="mt"><i class="dot low"></i>Income <i class="dot high"></i>Expenses</span></div>
+<div class="gbars" role="img" aria-label="Income versus expenses for the last six months, values in the table below">${ms.map(x=>html`<div key=${x.m}><span class="pair"><b class="i" style=${{height:Math.max(3,x.i/mx*80)+'px'}}></b><b class="e" style=${{height:Math.max(3,x.e/mx*80)+'px'}}></b></span><small>${ml(x.m)}</small></div>`)}</div>
+<div class="sc"><table class="tbl"><thead><tr><th>Month</th><th>Income</th><th>Expenses</th><th>Net</th></tr></thead><tbody>${ms.map(x=>html`<tr key=${x.m}><td>${mlab(x.m)}</td><td>${idr(x.i)}</td><td>${idr(x.e)}</td><td>${idr(x.i-x.e)}</td></tr>`)}</tbody></table></div></div>
+<div class="glass card"><h3>Spending by category</h3>${cl.length?cl.map(([c,a])=>html`<div class="row" key=${c}><div class="bt"><span>${c} · ${idr(a)} · ${Math.round(a/exp*100)}%</span><${Pb} p=${a/exp*100} label=${c+' share of spending'}/></div></div>`):html`<p class="mt">No expenses in ${mlab(mo)}.</p>`}</div>
+<div class="glass card"><div class="sh"><h3>Export</h3></div><div class="acts"><button class="btn sm" disabled=${!dl} onClick=${()=>exp2(false)}>Export ${ml(mo)} (CSV)</button><button class="btn sm" disabled=${!dl} onClick=${()=>exp2(true)}>Export all (CSV)</button></div>${dl===false&&html`<p class="mt">Saving files isn’t available in this view.</p>`}${msg&&html`<p class="mt" role="status">${msg}</p>`}</div>
+<div class="glass card"><h3>Transaction history · ${mlab(mo)}</h3>${inM.length?[...inM].sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt).map(t=>html`<${TxRow} key=${t.id} t=${t} open=${open}/>`):html`<p class="mt">No transactions in this month.</p>`}</div></div>`}};
+return html`<div><div class="seg" role="group" aria-label="Finance sections">${Object.keys(V).map(t=>html`<button key=${t} class=${'btn sm'+(v===t?' pri':'')} aria-pressed=${v===t} onClick=${()=>setV(t)}>${t}</button>`)}</div>${V[v]()}</div>`}
+
+/* ===== modules/projects ===== */
+const PS={planned:'Planned',active:'Active','on-hold':'On hold',completed:'Completed'},TS={todo:'To do',doing:'In progress',done:'Completed'},PRI3={high:'High',medium:'Medium',low:'Low'};
+const KN={note:'Notes',change:'Changelog',bug:'Bugs',feature:'Roadmap'},KS={note:'Note',change:'Changelog entry',bug:'Bug',feature:'Roadmap item'},FS={planned:'Planned','in-progress':'In progress',shipped:'Shipped'},FO={planned:0,'in-progress':1,shipped:2};
+const Op=o=>Object.entries(o).map(([k,l])=>html`<option key=${k} value=${k}>${l}</option>`);
+const pct2=(a,b)=>b?Math.round(a/b*100):0;
+
+function ProjectForm({item,d,save,remove,close,ask,log}){
+const[f,setF]=useState({name:item?item.name:'',description:item?item.description||'':'',status:item?item.status:'active',priority:item?item.priority:'medium',start:item?item.start||'':fmt(new Date()),end:item?item.end||'':'',version:item?item.version||'':''}),[err,setErr]=useState(''),bz=useRef(false);
+const set=k=>e=>{setF({...f,[k]:e.target.value});setErr('')};
+const go=async()=>{if(bz.current)return;const name=f.name.trim();if(!name)return setErr('Enter a project name.');if(f.start&&f.end&&f.end<f.start)return setErr('The end date can’t be before the start date.');
+const id=item?item.id:uid();bz.current=true;const k=await save('projects',{...item,id,name:name.slice(0,60),description:f.description.trim().slice(0,500),status:f.status,priority:f.priority,start:f.start,end:f.end,version:f.version.trim().slice(0,20),archived:item?!!item.archived:false});bz.current=false;
+if(k){log(id,!item?'Project created':item.status!==f.status?'Status changed to '+PS[f.status]:'Project details updated');close()}else setErr('Couldn’t save, so nothing was changed.')};
+return html`<div><label class="fl">Name<input class="in" autoFocus maxLength="60" value=${f.name} onInput=${set('name')} onKeyDown=${e=>e.key==='Enter'&&go()}/></label>
+<label class="fl">Description<textarea class="in" style=${{minHeight:70}} maxLength="500" value=${f.description} onInput=${set('description')}></textarea></label>
+<div class="f2"><label class="fl">Status<select class="in" value=${f.status} onChange=${set('status')}>${Op(PS)}</select></label><label class="fl">Priority<select class="in" value=${f.priority} onChange=${set('priority')}>${Op(PRI3)}</select></label>
+<label class="fl">Start date<input class="in" type="date" value=${f.start} onInput=${set('start')}/></label><label class="fl">End date<input class="in" type="date" value=${f.end} onInput=${set('end')}/></label></div>
+<label class="fl">Version (optional)<input class="in" maxLength="20" value=${f.version} onInput=${set('version')}/></label>
+${err&&html`<p class="er" role="alert">${err}</p>`}<div class="acts end">${item&&html`<button class="btn dng" onClick=${()=>ask('Delete “'+item.name+'” with all its tasks, notes, bugs and history? This can’t be undone.',async()=>{for(const[st,rows]of[['ptasks',d.ptasks],['pdocs',d.pdocs],['pact',d.pact]])for(const x of rows.filter(y=>y.projectId===item.id))if(!await remove(st,x.id))return;if(await remove('projects',item.id))close()})}>Delete</button>`}<button class="btn pri" onClick=${go}>Save project</button></div></div>`}
+
+function PTaskForm({item,pid,save,remove,close,ask,log}){
+const[f,setF]=useState({title:item?item.title:'',description:item?item.description||'':'',priority:item?item.priority:'medium',due:item?item.due||'':'',status:item?item.status:'todo'}),[err,setErr]=useState(''),bz=useRef(false);
+const set=k=>e=>{setF({...f,[k]:e.target.value});setErr('')};
+const go=async()=>{if(bz.current)return;const title=f.title.trim();if(!title)return setErr('Enter a task title.');
+bz.current=true;const k=await save('ptasks',{...item,projectId:pid,title:title.slice(0,120),description:f.description.trim().slice(0,500),priority:f.priority,due:f.due,status:f.status,completedAt:f.status==='done'?(item&&item.completedAt)||Date.now():null});bz.current=false;
+if(k){log(pid,!item?'Task added: '+title:item.status!==f.status?'Task “'+title+'” moved to '+TS[f.status]:'Task updated: '+title);close()}else setErr('Couldn’t save, so nothing was changed.')};
+return html`<div><label class="fl">Title<input class="in" autoFocus maxLength="120" value=${f.title} onInput=${set('title')} onKeyDown=${e=>e.key==='Enter'&&go()}/></label>
+<label class="fl">Description<textarea class="in" style=${{minHeight:70}} maxLength="500" value=${f.description} onInput=${set('description')}></textarea></label>
+<div class="f2"><label class="fl">Priority<select class="in" value=${f.priority} onChange=${set('priority')}>${Op(PRI3)}</select></label><label class="fl">Status<select class="in" value=${f.status} onChange=${set('status')}>${Op(TS)}</select></label></div>
+<label class="fl">Deadline<input class="in" type="date" value=${f.due} onInput=${set('due')}/></label>
+${err&&html`<p class="er" role="alert">${err}</p>`}<div class="acts end">${item&&html`<button class="btn dng" onClick=${()=>ask('Delete the task “'+item.title+'”? This can’t be undone.',async()=>{await remove('ptasks',item.id);log(pid,'Task deleted: '+item.title);close()})}>Delete</button>`}<button class="btn pri" onClick=${go}>Save task</button></div></div>`}
+
+function PDocForm({item,pid,kind,project,save,remove,close,ask,log}){
+const kd=item?item.kind:kind;
+const[f,setF]=useState({title:item?item.title:'',body:item?item.body||'':'',version:item?item.version||'':'',sev:item?item.severity||'medium':'medium',st:item?item.status:(kd==='bug'?'open':'planned'),target:item?item.target||'':'',cur:!item}),[err,setErr]=useState(''),bz=useRef(false);
+const set=k=>e=>{setF({...f,[k]:e.target.value});setErr('')};
+const go=async()=>{if(bz.current)return;const title=f.title.trim(),ver=f.version.trim();if(kd==='change'&&!ver)return setErr('Enter a version.');if(!title)return setErr(kd==='change'?'Enter a short summary.':'Enter a title.');
+bz.current=true;const k=await save('pdocs',{...item,projectId:pid,kind:kd,title:title.slice(0,120),body:f.body.trim().slice(0,5000),version:ver.slice(0,20),severity:f.sev,status:kd==='bug'||kd==='feature'?f.st:'',target:f.target.trim().slice(0,30)});bz.current=false;
+if(k){if(kd==='change'&&f.cur&&project&&project.version!==ver)await save('projects',{...project,version:ver});log(pid,KS[kd]+(item?' updated: ':' added: ')+title);close()}else setErr('Couldn’t save, so nothing was changed.')};
+return html`<div><label class="fl">${kd==='change'?'Summary':'Title'}<input class="in" autoFocus maxLength="120" value=${f.title} onInput=${set('title')}/></label>
+${kd==='change'&&html`<label class="fl">Version<input class="in" maxLength="20" value=${f.version} onInput=${set('version')}/></label>`}
+${kd==='bug'&&html`<div class="f2"><label class="fl">Severity<select class="in" value=${f.sev} onChange=${set('sev')}>${Op(PRI3)}</select></label><label class="fl">Status<select class="in" value=${f.st} onChange=${set('st')}><option value="open">Open</option><option value="fixed">Fixed</option></select></label></div>`}
+${kd==='feature'&&html`<div class="f2"><label class="fl">Status<select class="in" value=${f.st} onChange=${set('st')}>${Op(FS)}</select></label><label class="fl">Target release<input class="in" maxLength="30" value=${f.target} onInput=${set('target')}/></label></div>`}
+<label class="fl">${kd==='note'?'Note':kd==='bug'?'Steps and details':kd==='change'?'Details':'Description'}<textarea class="in" maxLength="5000" value=${f.body} onInput=${set('body')}></textarea></label>
+${kd==='change'&&html`<label class="fl"><input type="checkbox" checked=${f.cur} onChange=${e=>setF({...f,cur:e.target.checked})}/> Set as the project’s current version</label>`}
+${err&&html`<p class="er" role="alert">${err}</p>`}<div class="acts end">${item&&html`<button class="btn dng" onClick=${()=>ask('Delete this '+KS[kd].toLowerCase()+'? This can’t be undone.',async()=>{await remove('pdocs',item.id);log(pid,KS[kd]+' deleted: '+item.title);close()})}>Delete</button>`}<button class="btn pri" onClick=${go}>Save</button></div></div>`}
+
+function Projects({d,save,remove,ask,ro,open,log}){
+const[pid,setPid]=useState(null),[v,setV]=useState('Board'),[sa,setSa]=useState(false);
+const today=fmt(new Date()),P=d.projects.find(p=>p.id===pid),tkOf=id=>d.ptasks.filter(t=>t.projectId===id),bugsOf=id=>d.pdocs.filter(x=>x.projectId===id&&x.kind==='bug'&&x.status==='open').length;
+if(!P){const live=d.projects.filter(p=>!p.archived),L=d.projects.filter(p=>sa||!p.archived).sort((a,b)=>b.createdAt-a.createdAt),pend=d.ptasks.filter(t=>t.status!=='done'&&live.some(p=>p.id===t.projectId)).length;
+const arch=async p=>{if(await save('projects',{...p,archived:!p.archived}))log(p.id,p.archived?'Project restored':'Project archived')};
+return html`<div class="stack"><div class="grid g4"><${Tile} i="folder" l="Projects" v=${d.projects.length} s=${d.projects.filter(p=>p.archived).length+' archived'}/><${Tile} i="check" l="Active" v=${live.filter(p=>p.status==='active').length} s="in progress"/><${Tile} i="note" l="Completed" v=${live.filter(p=>p.status==='completed').length} s="finished"/><${Tile} i="x" l="Pending tasks" v=${pend} s="in non-archived projects"/></div>
+<div class="sh"><h3>Projects</h3><span class="acts" style=${{alignItems:'center'}}><label class="mt"><input type="checkbox" checked=${sa} onChange=${e=>setSa(e.target.checked)}/> Show archived</label><button class="btn pri sm" disabled=${ro} onClick=${()=>open({t:'project'})}><${Ic} n="plus" s=${16}/>Add project</button></span></div>
+${L.length?L.map(p=>{const t=tkOf(p.id),dn=t.filter(x=>x.status==='done').length,g=pct2(dn,t.length);return html`<div class="glass card" key=${p.id}><div class="sh"><h3>${p.name}</h3><span><span class="pill">${PS[p.status]}</span><span class="pill">${PRI3[p.priority]} priority</span>${p.archived&&html`<span class="pill">Archived</span>`}</span></div>${p.description&&html`<p class="mt">${p.description}</p>`}<p class="mt">${[p.version&&'Version '+p.version,p.start&&'Start '+p.start,p.end&&'End '+p.end,dn+'/'+t.length+' tasks',bugsOf(p.id)+' open bugs'].filter(Boolean).join(' · ')}</p><${Pb} p=${g} label=${p.name+' progress'}/><p class="mt">${g}% complete</p><div class="acts end"><button class="btn pri sm" onClick=${()=>{setPid(p.id);setV('Board')}}>Open</button><button class="btn sm" disabled=${ro} onClick=${()=>open({t:'project',item:p})}>Edit</button><button class="btn sm" disabled=${ro} onClick=${()=>arch(p)}>${p.archived?'Restore':'Archive'}</button></div></div>`}):html`<div class="glass card"><${Empty} icon="folder" text=${d.projects.length?'No active projects. Tick “Show archived” to see the rest.':'No projects yet.'}><button class="btn pri sm" disabled=${ro} onClick=${()=>open({t:'project'})}>Create your first project</button><//></div>`}</div>`}
+const tk=tkOf(P.id),docs=d.pdocs.filter(x=>x.projectId===P.id),hist=d.pact.filter(x=>x.projectId===P.id).sort((a,b)=>b.at-a.at),dn=tk.filter(t=>t.status==='done').length,g=pct2(dn,tk.length);
+const move=async(t,k)=>{if(t.status===k)return;if(await save('ptasks',{...t,status:k,completedAt:k==='done'?Date.now():null}))log(P.id,'Task “'+t.title+'” moved to '+TS[k])};
+const cmp=(a,b)=>(a.due||'9').localeCompare(b.due||'9')||b.createdAt-a.createdAt;
+const Kc=t=>{const late=t.status!=='done'&&t.due&&t.due<today;return html`<div class="kt" key=${t.id} draggable=${!ro} onDragStart=${e=>e.dataTransfer.setData('text/plain',t.id)}><button class="tt" onClick=${()=>open({t:'ptask',item:t,pid:P.id})}><span class=${t.status==='done'?'dn':''}>${t.title}</span><span class="mt"><i class=${'dot '+t.priority}></i>${t.priority}${t.due?' · due ':''}${t.due&&html`<em class=${late?'late':''}>${late?'Overdue ':''}${t.due}</em>`}</span></button><select class="in" style=${{marginTop:8}} aria-label=${'Move task '+t.title+' to'} value=${t.status} disabled=${ro} onChange=${e=>move(t,e.target.value)}>${Op(TS)}</select></div>`};
+const Dl=kind=>{const L=docs.filter(x=>x.kind===kind).sort((a,b)=>kind==='feature'?FO[a.status]-FO[b.status]||b.createdAt-a.createdAt:b.createdAt-a.createdAt);
+const fix=async x=>{if(await save('pdocs',{...x,status:x.status==='open'?'fixed':'open'}))log(P.id,'Bug '+(x.status==='open'?'fixed':'reopened')+': '+x.title)};
+const fst=async(x,st)=>{if(await save('pdocs',{...x,status:st}))log(P.id,'Roadmap item “'+x.title+'” set to '+FS[st])};
+return html`<div class="stack"><div class="sh"><h3>${KN[kind]}</h3><button class="btn pri sm" disabled=${ro} onClick=${()=>open({t:'pdoc',pid:P.id,kind})}><${Ic} n="plus" s=${16}/>Add ${KS[kind].toLowerCase()}</button></div>${kind==='change'&&html`<p class="mt">Current version: <b>${P.version||'not set'}</b></p>`}
+${L.length?L.map(x=>html`<div class="glass card" key=${x.id}><div class="sh"><h3>${x.title}</h3><span>${kind==='change'&&html`<span class="pill">v${x.version}</span>`}${kind==='bug'&&html`<span class="pill">${PRI3[x.severity]} · ${x.status==='open'?'Open':'Fixed'}</span>`}${kind==='feature'&&html`<span class="pill">${FS[x.status]}${x.target?' · '+x.target:''}</span>`}</span></div>${x.body&&html`<p class="mt" style=${{whiteSpace:'pre-wrap'}}>${x.body}</p>`}<div class="acts end">${kind==='bug'&&html`<button class="btn sm" disabled=${ro} onClick=${()=>fix(x)}>${x.status==='open'?'Mark fixed':'Reopen'}</button>`}${kind==='feature'&&html`<select class="in" style=${{width:'auto',marginTop:0}} aria-label=${'Status of '+x.title} value=${x.status} disabled=${ro} onChange=${e=>fst(x,e.target.value)}>${Op(FS)}</select>`}<button class="btn sm" disabled=${ro} onClick=${()=>open({t:'pdoc',pid:P.id,item:x})}>Edit</button></div></div>`):html`<div class="glass card"><${Empty} icon="note" text=${'No '+KN[kind].toLowerCase()+' yet.'}/></div>`}</div>`};
+const V={
+Board:()=>html`<div class="stack"><div class="sh"><h3>Board</h3><button class="btn pri sm" disabled=${ro} onClick=${()=>open({t:'ptask',pid:P.id})}><${Ic} n="plus" s=${16}/>Add task</button></div>
+<div class="kb">${Object.entries(TS).map(([k,l])=>{const C=tk.filter(t=>t.status===k).sort(cmp);return html`<div class="glass card" key=${k} role="group" aria-label=${l} onDragOver=${e=>e.preventDefault()} onDrop=${e=>{e.preventDefault();const t=d.ptasks.find(x=>x.id===e.dataTransfer.getData('text/plain'));t&&move(t,k)}}><div class="sh"><h3>${l}</h3><span class="mt">${C.length}</span></div>${C.length?C.map(Kc):html`<p class="mt">No tasks.</p>`}</div>`})}</div>
+<p class="mt">Drag cards between columns, or use the menu on each card to move it.</p></div>`,
+List:()=>html`<div class="stack"><div class="sh"><h3>All tasks</h3><button class="btn pri sm" disabled=${ro} onClick=${()=>open({t:'ptask',pid:P.id})}><${Ic} n="plus" s=${16}/>Add task</button></div><div class="glass card">${tk.length?[...tk].sort((a,b)=>(a.status==='done')-(b.status==='done')||cmp(a,b)).map(t=>html`<div class="row" key=${t.id}><button class=${'chk'+(t.status==='done'?' on':'')} disabled=${ro} aria-label=${(t.status==='done'?'Mark not done: ':'Mark done: ')+t.title} onClick=${()=>move(t,t.status==='done'?'todo':'done')}>${t.status==='done'&&html`<${Ic} n="check" s=${16}/>`}</button><button class="tt" onClick=${()=>open({t:'ptask',item:t,pid:P.id})}><span class=${t.status==='done'?'dn':''}>${t.title}</span><span class="mt">${TS[t.status]} · ${t.priority}${t.due?' · due '+t.due:''}</span>${t.description&&html`<span class="mt">${t.description}</span>`}</button></div>`):html`<${Empty} icon="check" text="No tasks yet."/>`}</div></div>`,
+Notes:()=>Dl('note'),Changelog:()=>Dl('change'),Bugs:()=>Dl('bug'),Roadmap:()=>Dl('feature'),
+Stats:()=>{const od=tk.filter(t=>t.status!=='done'&&t.due&&t.due<today).length,days=[...Array(7)].map((_,i)=>{const k=fmt(new Date(Date.now()-(6-i)*864e5));return{k,c:tk.filter(t=>t.completedAt&&fmt(new Date(t.completedAt))===k).length}}),mx=Math.max(1,...days.map(x=>x.c)),fe=docs.filter(x=>x.kind==='feature');
+return html`<div class="stack"><div class="grid g4"><${Tile} i="check" l="Complete" v=${g+'%'} s=${dn+' of '+tk.length+' tasks'}/><${Tile} i="x" l="Pending" v=${tk.length-dn} s=${od+' overdue'}/><${Tile} i="note" l="Open bugs" v=${bugsOf(P.id)} s=${docs.filter(x=>x.kind==='bug').length+' total'}/><${Tile} i="folder" l="Shipped" v=${fe.filter(x=>x.status==='shipped').length} s=${fe.length+' roadmap items'}/></div>
+<div class="glass card"><h3>Completed vs pending</h3><p class="mt">Completed: ${dn}</p><${Pb} p=${pct2(dn,tk.length)} label="Completed tasks"/><p class="mt" style=${{marginTop:8}}>Pending: ${tk.length-dn}</p><${Pb} p=${pct2(tk.length-dn,tk.length)} c="w" label="Pending tasks"/></div>
+<div class="glass card"><h3>Tasks completed, last 7 days</h3><div class="bars">${days.map(x=>html`<div key=${x.k}><b class=${x.c?'':'z'} style=${{height:Math.max(4,x.c/mx*64)+'px'}} title=${x.c+' completed'}></b><small>${x.k.slice(8)}</small></div>`)}</div></div>
+<div class="glass card"><h3>Activity history</h3>${hist.length?hist.slice(0,25).map(h=>html`<div class="row" key=${h.id}><span class="tt"><span>${h.text}</span><span class="mt">${new Date(h.at).toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></span></div>`):html`<p class="mt">No activity yet.</p>`}</div></div>`}};
+return html`<div><div class="acts" style=${{alignItems:'center',justifyContent:'space-between',marginBottom:12}}><button class="btn sm" onClick=${()=>setPid(null)}><${Ic} n="left" s=${16}/>All projects</button><button class="btn sm" disabled=${ro} onClick=${()=>open({t:'project',item:P})}>Edit project</button></div>
+<div class="glass card" style=${{marginBottom:12}}><h3>${P.name}</h3><p class="mt">${PS[P.status]} · ${PRI3[P.priority]} priority${P.version?' · Version '+P.version:''}</p><${Pb} p=${g} label="Project progress"/><p class="mt">${g}% complete · ${dn}/${tk.length} tasks</p></div>
+<div class="seg" role="group" aria-label="Project sections">${Object.keys(V).map(t=>html`<button key=${t} class=${'btn sm'+(v===t?' pri':'')} aria-pressed=${v===t} onClick=${()=>setV(t)}>${t}</button>`)}</div>${V[v]()}</div>`}
+
+/* ===== layout: search, quick actions, shell ===== */
+const nz=s=>(s==null?'':String(s)).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const GR={tasks:'Tasks',notes:'Notes',subjects:'Study',questions:'Study',transactions:'Finance',goals:'Finance',projects:'Projects',ptasks:'Projects',pdocs:'Projects'};
+const Hl=(t,w)=>{t=String(t==null?'':t);if(!w.length)return t;const re=new RegExp('('+w.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');return t.split(re).map((x,i)=>i%2?html`<mark key=${i}>${x}</mark>`:x)};
+function Search({d,pick}){
+const[q,setQ]=useState(''),[g,setG]=useState('All'),w=useMemo(()=>nz(q).split(/\s+/).filter(Boolean),[q]);
+const R=useMemo(()=>{if(!w.length)return[];
+const M=[['tasks','Task',t=>t.title,t=>[t.category,t.due],t=>[t.priority,t.category,t.due].filter(Boolean).join(' · ')],['notes','Note',n=>n.title||'Untitled note',n=>[n.body],n=>(n.body||'').replace(/\s+/g,' ').slice(0,70)],['projects','Project',p=>p.name,p=>[p.description,p.status],p=>p.status||''],['subjects','Subject',x=>x.name,x=>[x.description],x=>x.description||''],['questions','Question',q=>q.prompt,q=>[q.topic,q.explanation],q=>q.topic||''],['transactions','Transaction',x=>x.description||x.category,x=>[x.category,x.amount,x.date],x=>[idr(x.amount),x.category,x.date].filter(Boolean).join(' · ')],['goals','Goal',g=>g.name,g=>[],g=>g.target?idr(g.saved||0)+' of '+idr(g.target):''],['ptasks','Project task',t=>t.title,t=>[t.description],t=>TS[t.status]||''],['pdocs','Project item',x=>x.title,x=>[x.body,x.version],x=>KS[x.kind]||'']];
+return M.flatMap(([k,l,tt,ex,sb])=>d[k].map(x=>{const T=nz(tt(x)),H=T+' '+nz(ex(x).join(' '));return w.every(v=>H.includes(v))?{k,l,x,t:tt(x),s:sb(x),sc:w.every(v=>T.includes(v))?0:1}:null}).filter(Boolean)).sort((a,b)=>a.sc-b.sc||(b.x.updatedAt||0)-(a.x.updatedAt||0))},[w,d]);
+const cnt={};R.forEach(r=>{cnt[GR[r.k]]=(cnt[GR[r.k]]||0)+1});const L=R.filter(r=>g==='All'||GR[r.k]===g);
+return html`<div><div style=${{display:'flex',gap:8}}><input class="in" style=${{marginTop:0}} autoFocus type="search" placeholder="Search everything…" value=${q} onInput=${e=>{setQ(e.target.value);setG('All')}} aria-label="Search"/>${q&&html`<button class="btn ic" aria-label="Clear search" onClick=${()=>{setQ('');setG('All')}}><${Ic} n="x"/></button>`}</div>
+${!w.length?html`<p class="mt" style=${{marginTop:12}}>Search tasks, notes, subjects, questions, transactions, goals and projects. Tip: Ctrl+K opens search anywhere.</p>`:R.length?html`<div><div class="chips" role="group" aria-label="Filter results">${['All',...Object.keys(cnt)].map(c=>html`<button key=${c} class=${'btn sm'+(g===c?' pri':'')} aria-pressed=${g===c} onClick=${()=>setG(c)}>${c} ${c==='All'?R.length:cnt[c]}</button>`)}</div><p class="mt" style=${{marginTop:12}} role="status">${L.length>30?'Showing 30 of '+L.length+' results':L.length+(L.length===1?' result':' results')}</p>${L.slice(0,30).map(r=>html`<div class="row" key=${r.k+r.x.id}><button class="tt" onClick=${()=>pick(r)}><span><span class="pill">${r.l}</span>${Hl(r.t,w)}</span>${r.s&&html`<span class="mt">${Hl(r.s,w)}</span>`}</button></div>`)}</div>`:html`<${Empty} icon="search" text=${'No matches for “'+q.trim()+'”.'}/>`}</div>`}
+
+const TABS=[{k:'home',l:'Home',i:'home'},{k:'study',l:'Study',i:'book'},{k:'finance',l:'Finance',i:'wallet'},{k:'projects',l:'Projects',i:'folder'},{k:'profile',l:'Profile',i:'user'}];
+const gt=()=>{const k=location.hash.slice(1);return TABS.some(t=>t.k===k)?k:'home'};
+function useHash(){const[k,setK]=useState(gt);useEffect(()=>{const f=()=>setK(gt());addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);return k}
+
+function App(){
+const{d,err,save,remove,db,retry,replaceAll}=useData(),tab=useHash(),[m,setM]=useState(null),[cf,setCf]=useState(null),[col,setCol]=useState(false),[run,setRun]=useState(null);
+const go=t=>{location.hash=t},closeM=useCallback(()=>setM(null),[]);
+const ask=(msg,ok,lb)=>setCf({msg,ok,lb}),ro=!db,log=(pid,text)=>save('pact',{projectId:pid,text,at:Date.now()});
+const name=d&&(d.meta.find(x=>x.id==='profile')||{}).name,now=new Date(),hr=now.getHours();
+const greet=(hr<5?'Good night':hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+(name?', '+name:'');
+const TG={subjects:['study',x=>({t:'subject',item:x})],questions:['study',x=>({t:'question',item:x})],transactions:['finance',x=>({t:'tx',item:x})],goals:['finance',x=>({t:'goal',item:x})],projects:['projects',x=>({t:'project',item:x})],ptasks:['projects',x=>({t:'ptask',item:x,pid:x.projectId})],pdocs:['projects',x=>({t:'pdoc',item:x,pid:x.projectId})]};
+const pick=r=>{if(r.k==='tasks')setM({t:'task',item:r.x});else if(r.k==='notes')setM({t:'note',item:r.x});else{const[t,f]=TG[r.k];go(t);setM(f(r.x))}};
+useEffect(()=>{const k=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setM(x=>x?(x.t==='search'?null:x):{t:'search'})}};addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
+const cur=TABS.find(t=>t.k===tab);useEffect(()=>{scrollTo(0,0)},[tab]);
+const nb=(t,c)=>html`<button key=${t.k} class=${c+(tab===t.k?' on':'')} aria-current=${tab===t.k?'page':undefined} title=${t.l} onClick=${()=>go(t.k)}><${Ic} n=${t.i}/><span>${t.l}</span></button>`;
+return html`<div class="app">
+<aside class=${'glass side'+(col?' c':'')}><div class="lg">NEXORA</div>${TABS.map(t=>nb(t,'it'))}<div class="sp"></div><button class="it" aria-label=${col?'Expand sidebar':'Collapse sidebar'} onClick=${()=>setCol(!col)}><${Ic} n="panel"/><span>Collapse</span></button></aside>
+<main class="main"><header class="top"><div><h1>${tab==='home'?greet:cur.l}</h1><p class="mt">${now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p></div>
+<div class="acts"><button class="btn ic" aria-label="Search" onClick=${()=>setM({t:'search'})}><${Ic} n="search"/></button><button class="btn pri ic" aria-label="Quick actions" onClick=${()=>setM({t:'quick'})}><${Ic} n="plus"/></button></div></header>
+${err&&html`<div class="bn" role="alert"><span>${err}</span>${!db&&html`<button class="btn sm" onClick=${retry}>Retry</button>`}</div>`}
+<div class="pg" key=${tab}>${!d?html`<div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>`:tab==='home'?html`<${Home} d=${d} save=${save} open=${setM} go=${go} ro=${ro}/>`:tab==='profile'?html`<${Profile} d=${d} save=${save} db=${db} open=${setM}/>`:tab==='projects'?html`<${Projects} d=${d} save=${save} remove=${remove} ask=${ask} ro=${ro} open=${setM} log=${log}/>`:tab==='finance'?html`<${Finance} d=${d} save=${save} remove=${remove} ask=${ask} ro=${ro} open=${setM}/>`:tab==='study'?html`<${Study} d=${d} save=${save} remove=${remove} ask=${ask} ro=${ro} open=${setM} run=${run} setRun=${setRun}/>`:html`<${Soon} k=${tab} d=${d}/>`}</div></main>
+<nav class="glass nav" aria-label="Main">${TABS.map(t=>nb(t,''))}</nav>
+${m&&m.t==='task'&&html`<${Sheet} title=${m.item?'Edit task':'New task'} onClose=${closeM}><${TaskForm} item=${m.item} defDue=${m.due} save=${save} remove=${remove} close=${closeM} ask=${ask}/><//>`}
+${m&&m.t==='note'&&html`<${Sheet} title=${m.item?'Edit note':'New note'} onClose=${closeM}><${NoteForm} item=${m.item} subjects=${d?d.subjects:[]} sid=${m.sid} save=${save} remove=${remove} close=${closeM} ask=${ask}/><//>`}
+${m&&m.t==='restore'&&d&&html`<${Sheet} title="Restore backup" onClose=${closeM}><${RestoreDialog} data=${m.data} name=${m.name} d=${d} replaceAll=${replaceAll} save=${save} close=${closeM}/><//>`}
+${m&&m.t==='project'&&d&&html`<${Sheet} title=${m.item?'Edit project':'New project'} onClose=${closeM}><${ProjectForm} item=${m.item} d=${d} save=${save} remove=${remove} close=${closeM} ask=${ask} log=${log}/><//>`}
+${m&&m.t==='ptask'&&html`<${Sheet} title=${m.item?'Edit task':'New task'} onClose=${closeM}><${PTaskForm} item=${m.item} pid=${m.pid} save=${save} remove=${remove} close=${closeM} ask=${ask} log=${log}/><//>`}
+${m&&m.t==='pdoc'&&d&&html`<${Sheet} title=${(m.item?'Edit ':'New ')+KS[m.item?m.item.kind:m.kind].toLowerCase()} onClose=${closeM}><${PDocForm} item=${m.item} pid=${m.pid} kind=${m.kind} project=${d.projects.find(x=>x.id===m.pid)} save=${save} remove=${remove} close=${closeM} ask=${ask} log=${log}/><//>`}
+${m&&m.t==='tx'&&d&&html`<${Sheet} title=${m.item?'Edit transaction':m.kind==='income'?'New income':'New expense'} onClose=${closeM}><${TxForm} item=${m.item} kind=${m.kind} d=${d} save=${save} remove=${remove} close=${closeM} ask=${ask}/><//>`}
+${m&&m.t==='budget'&&d&&html`<${Sheet} title=${m.item?'Edit budget':'New budget'} onClose=${closeM}><${BudgetForm} item=${m.item} d=${d} save=${save} remove=${remove} close=${closeM} ask=${ask}/><//>`}
+${m&&m.t==='goal'&&html`<${Sheet} title=${m.item?'Edit goal':'New savings goal'} onClose=${closeM}><${GoalForm} item=${m.item} save=${save} remove=${remove} close=${closeM} ask=${ask}/><//>`}
+${m&&m.t==='fund'&&html`<${Sheet} title="Add funds" onClose=${closeM}><${FundForm} item=${m.item} save=${save} close=${closeM}/><//>`}
+${m&&m.t==='subject'&&html`<${Sheet} title=${m.item?'Edit subject':'New subject'} onClose=${closeM}><${SubjectForm} item=${m.item} save=${save} close=${closeM}/><//>`}
+${m&&m.t==='question'&&d&&html`<${Sheet} title=${m.item?'Edit question':'New question'} onClose=${closeM}><${QuestionForm} item=${m.item} sid=${m.sid} subjects=${d.subjects} save=${save} remove=${remove} close=${closeM} ask=${ask}/><//>`}
+${m&&m.t==='search'&&d&&html`<${Sheet} title="Search" onClose=${closeM}><${Search} d=${d} pick=${pick}/><//>`}
+${m&&m.t==='quick'&&html`<${Sheet} title="Quick actions" onClose=${closeM}><div class="stack"><button class="btn" style=${{width:'100%'}} disabled=${ro} onClick=${()=>setM({t:'task',due:fmt(new Date())})}><${Ic} n="plus" s=${16}/>Add task</button><button class="btn" style=${{width:'100%'}} disabled=${ro} onClick=${()=>setM({t:'note'})}><${Ic} n="note" s=${16}/>Add note</button><button class="btn" style=${{width:'100%'}} disabled=${ro} onClick=${()=>setM({t:'subject'})}><${Ic} n="book" s=${16}/>Add subject</button><button class="btn" style=${{width:'100%'}} disabled=${ro} onClick=${()=>setM({t:'tx',kind:'expense'})}><${Ic} n="wallet" s=${16}/>Record expense</button><button class="btn" style=${{width:'100%'}} disabled=${ro} onClick=${()=>setM({t:'project'})}><${Ic} n="folder" s=${16}/>Add project</button><button class="btn" style=${{width:'100%'}} onClick=${()=>setM({t:'search'})}><${Ic} n="search" s=${16}/>Search</button>${ro&&html`<p class="mt">Adding is turned off because storage isn’t working.</p>`}</div><//>`}
+${cf&&html`<${Sheet} title="Please confirm" onClose=${()=>setCf(null)}><p>${cf.msg}</p><div class="acts end"><button class="btn" autoFocus onClick=${()=>setCf(null)}>Cancel</button><button class=${cf.lb?'btn pri':'btn dng'} onClick=${async()=>{await cf.ok();setCf(null)}}>${cf.lb||'Delete'}</button></div><//>`}
+</div>`}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+</script></body></html>
